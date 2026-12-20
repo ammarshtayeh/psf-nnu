@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Logo } from "@/components/Logo";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 
@@ -32,7 +33,7 @@ export function AppLaunch() {
   if (!splash) return null;
   return (
     <div className="app-splash" role="status" aria-live="polite">
-      <img src="/logo.png" alt="" />
+      <Logo />
       <strong>اتحاد طلاب الصيدلة</strong>
       <span>جامعة النجاح الوطنية</span>
     </div>

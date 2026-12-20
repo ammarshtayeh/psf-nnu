@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { Logo } from "@/components/Logo";
 import { Qr } from "@/components/Qr";
 
 export function PassCard({
@@ -25,7 +26,7 @@ export function PassCard({
 
   return (
     <article className="pass">
-      <img src="/logo.png" alt="" />
+      <Logo />
       <div>
         <span className="chip">{status}</span>
         <p className="kicker">{kicker}</p>

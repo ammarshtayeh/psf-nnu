@@ -1,10 +1,12 @@
+import { Logo } from "@/components/Logo";
+
 export function SiteSkeleton() {
   return (
     <div className="site-skeleton" aria-busy="true" aria-live="polite">
       <span className="sr-only">جارٍ تجهيز الموقع</span>
       <div className="skel-util" />
       <div className="shell skel-head">
-        <img src="/logo.png" alt="" />
+        <Logo />
         <span className="skel skel-brand" />
         <span className="skel skel-pill" />
       </div>

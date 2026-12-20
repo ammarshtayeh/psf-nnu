@@ -10,6 +10,7 @@ import { usePharmacyDirectory } from "@/lib/use-pharmacy-directory";
 import { publishedNews } from "@/lib/publish";
 import { useSite } from "@/lib/store";
 import { InstallApp } from "@/components/InstallApp";
+import { Logo } from "@/components/Logo";
 import { say } from "@/lib/ui";
 import { showcase, useI18n, useUi } from "@/lib/i18n";
 import { showcaseCopy } from "@/lib/showcase-copy";
@@ -150,7 +151,7 @@ export function Header() {
             <Link href="/login" className="login-btn">{labels.signIn}</Link>
           )}
           <Link href="/" className="brand-lockup" aria-label={copy.brand}>
-            <img src="/logo.png" alt="" />
+            <Logo />
             <span>
               <strong>{copy.brand}</strong>
               <small>{copy.campus}</small>
@@ -248,7 +249,7 @@ export function Footer() {
     <footer className="footer">
       <div className="shell footer-grid">
         <div className="footer-brand">
-          <img src="/logo.png" alt="" />
+          <Logo />
           <div>
             <small>PSF-NNU</small>
             <strong>{copy.brand}</strong>

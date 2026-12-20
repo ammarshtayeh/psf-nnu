@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { BackupDesk } from "@/components/BackupDesk";
 import { CampusAdmin } from "@/components/CampusAdmin";
 import { InboxDesk } from "@/components/InboxDesk";
+import { Logo } from "@/components/Logo";
 import { CalendarDesk, ContactDesk, LibraryDesk, TrainingDesk, VoiceDesk } from "@/components/DeskAdmin";
 import PharmacyDirectoryEditor from "@/components/PharmacyDirectoryEditor";
 import { ShowcaseEditor, ShowcaseStatsEditor } from "@/components/ShowcaseAdmin";
@@ -70,7 +71,7 @@ function AdminDesk({ onSignOut }: { onSignOut: () => void }) {
   return (
     <div className="admin">
       <aside className="admin-side">
-        <img src="/logo.png" alt={t.logoAlt} />
+        <Logo alt={t.logoAlt} />
         <p>{t.desk} · {site.year}</p>
         <button type="button" onClick={onSignOut}>{t.logout}</button>
         <nav>

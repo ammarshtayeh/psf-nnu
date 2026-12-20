@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { Logo } from "@/components/Logo";
 import { PageSkeleton } from "@/components/SiteSkeleton";
 import { useI18n } from "@/lib/i18n";
 import { useOps } from "@/lib/ops";
@@ -28,7 +29,7 @@ export default function VerifyPage() {
       {ready && !card && <p className="note" role="status">{ar ? "لا توجد بطاقة بهذا الرمز في هذا المتصفح." : "No card with this code is saved in this browser."}</p>}
       {ready && card && (
         <article className="pass">
-          <img src="/logo.png" alt="" />
+          <Logo />
           <div>
             <span className="chip">{card.status === "active" ? (ar ? "سارية" : "Active") : ar ? "بانتظار الاعتماد" : "Waiting for approval"}</span>
             <h2>{card.name}</h2>

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
+import { Logo } from "@/components/Logo";
 import { MemberQr } from "@/components/MemberQr";
 import { StatusTrack } from "@/components/StatusTrack";
 import { Reveal } from "@/components/Reveal";
@@ -69,7 +70,7 @@ export default function MembershipPage() {
 
       {card && (
         <article className="pass">
-          <img src="/logo.png" alt="" />
+          <Logo />
           <div>
             <span className="chip">{card.status === "active" ? (ar ? "سارية" : "Active") : ar ? "بانتظار الاعتماد" : "Waiting for approval"}</span>
             <h2>{card.name}</h2>

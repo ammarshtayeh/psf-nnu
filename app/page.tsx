@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { type ReactNode } from "react";
+import { Logo } from "@/components/Logo";
 import { Qr } from "@/components/Qr";
 import { TodayPanel } from "@/components/TodayPanel";
 import { ShowcaseStats, ShowcaseTestimonials } from "@/components/ShowcaseHome";
@@ -199,7 +200,7 @@ export default function HomePage() {
           <div className="phone-stage">
             <div className="phone">
               <div className="phone-screen">
-                <img src="/logo.png" alt="" />
+                <Logo />
                 <strong>{copy.brand}</strong>
                 <small>{copy.cardName}</small>
                 <Qr value="PSF-NNU-CARD" />

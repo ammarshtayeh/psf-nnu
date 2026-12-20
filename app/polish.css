@@ -520,6 +520,63 @@ html[data-theme="dark"][data-app="standalone"] .mast,
 html[data-theme="dark"][data-app="standalone"] .app-tabbar { background: rgba(27, 36, 43, 0.96); }
 html[data-theme="dark"][data-app="standalone"] .app-tabbar a[aria-current="page"] .app-tab-icon { background: #163044; }
 
+.logo-oval {
+  display: block;
+  width: 64px;
+  height: 58px;
+  object-fit: contain;
+  object-position: center;
+  padding: 4px 6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 16px rgba(30, 151, 234, 0.1);
+}
+.mast-row .brand-lockup .logo-oval,
+html[data-app="standalone"] .brand-lockup .logo-oval {
+  width: 60px;
+  height: 54px;
+}
+.footer-brand img.logo-oval {
+  width: 96px;
+  height: 86px;
+  padding: 7px 9px;
+  border-radius: 50%;
+}
+.admin-side img.logo-oval {
+  width: 128px;
+  height: 116px;
+  padding: 8px 12px;
+  border-radius: 50%;
+}
+.pass .logo-oval,
+.phone-screen .logo-oval {
+  width: 84px;
+  height: 76px;
+  margin-inline: auto;
+}
+.home .phone-screen .logo-oval {
+  width: 98px;
+  height: 88px;
+}
+.app-splash .logo-oval {
+  width: 156px;
+  height: 140px;
+  padding: 10px 14px;
+  box-shadow: none;
+}
+.skel-head .logo-oval { width: 60px; height: 54px; }
+
+@media (max-width: 600px) {
+  .mast-row .brand-lockup .logo-oval,
+  html[data-app="standalone"] .brand-lockup .logo-oval,
+  .skel-head .logo-oval {
+    width: 50px;
+    height: 46px;
+    padding: 3px 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skel { animation: none; }
   .page .directory a:hover,
