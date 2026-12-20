@@ -32,7 +32,7 @@ export const homeDefaults = {
   heroImage: "/hero-gate.png",
   heroTitle: "اتحاد طلبة الصيدلة",
   heroUni: "جامعة النجاح الوطنية",
-  heroLine: "معاً .. نحو مستقبل صحي أفضل",
+  heroLine: "هنا يبدأ الأساس وتتسع الآفاق",
   serveLine: "صيدلة النجاح .. في خدمة مجتمعنا",
   membersStat: "+1500",
   activitiesStat: "+50",
@@ -79,6 +79,7 @@ export function MandateProvider({ children }: { children: ReactNode }) {
           demoNewsVersion?: number;
         };
         const restored = scrubValue({ ...seed(), ...saved });
+        if (restored.heroLine.replace(/\s+/g, "").includes("نحومستقبلصحيأفضل")) restored.heroLine = homeDefaults.heroLine;
         if (demoFormsVersion !== 1) restored.committees = upgradeCommitteeForms(restored.committees);
         if (demoJobsVersion !== 1) restored.jobs = upgradeTrainingExamples(restored.jobs);
         if (demoNewsVersion !== 1) restored.news = upgradeNewsExamples(restored.news);
