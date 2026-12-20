@@ -86,6 +86,7 @@ type Ctx = {
   lang: Lang;
   theme: Theme;
   t: Copy;
+  ready: boolean;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
 };
@@ -121,6 +122,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     lang,
     theme,
     t: copy[lang],
+    ready,
     setLang(next) {
       updateLang(next);
       savePreference("psf-lang", next);
@@ -129,7 +131,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       updateTheme(next);
       savePreference("psf-theme", next);
     },
-  }), [lang, theme]);
+  }), [lang, theme, ready]);
 
   return <C.Provider value={value}>{children}</C.Provider>;
 }

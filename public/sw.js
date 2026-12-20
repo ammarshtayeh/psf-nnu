@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "psf-nnu-";
-const CACHE = `${CACHE_PREFIX}v2`;
-const PRECACHE = ["/", "/logo.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable.png"];
+const CACHE = `${CACHE_PREFIX}v3`;
+const PRECACHE = ["/", "/logo.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));

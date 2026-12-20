@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { useMemo, useState } from "react";
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
@@ -61,7 +62,7 @@ export default function LibraryPage() {
           <button key={item} className={item === kind ? "btn" : "btn gold"} type="button" onClick={() => setKind(item)}>{t[item]}</button>
         ))}
       </div>
-      {!ready && <p className="note">{t.loading}</p>}
+      {!ready && <PageSkeleton />}
       {ready && rows.length === 0 && <p className="note">{t.empty}</p>}
       <div className={styles.grid}>
         {ready && rows.map((item) => (

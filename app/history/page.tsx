@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { useCampus } from "@/lib/campus-store";
 import { useI18n } from "@/lib/i18n";
 import { useSite } from "@/lib/store";
@@ -27,7 +28,7 @@ export default function HistoryPage() {
         </div>
         <p className="lede">{ar ? "المحطات تظهر بعد أن يعتمدها المسؤول. لا يُنشر تاريخ غير موثّق." : "Milestones appear after the administrator approves them. Undocumented history is not published."}</p>
       </header>
-      {!ready && <p className="note">{ar ? "جارٍ فتح الأرشيف…" : "Opening the archive…"}</p>}
+      {!ready && <PageSkeleton />}
       {ready && rows.length === 0 && <p className="note">{ar ? "لا توجد محطات منشورة بعد. الإدارة تضيفها من لوحة المنصة." : "No milestones are published yet. The administration adds them from the platform desk."}</p>}
       <ol className="timeline">
         {rows.map((item) => (

@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { useOps } from "@/lib/ops";
 import { usePharmacyDirectory } from "@/lib/use-pharmacy-directory";
 import { MemberQr } from "@/components/MemberQr";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { StatusTrack } from "@/components/StatusTrack";
 import { useCampus } from "@/lib/campus-store";
 import styles from "@/components/desk.module.css";
@@ -121,7 +122,7 @@ function AccountDesk() {
         </div>
         <p className="lede">{t.lede}</p>
       </header>
-      {!ready && <p className="note">{t.loading}</p>}
+      {!ready && <PageSkeleton />}
       {ready && (
         <div className={styles.stack}>
           <p className="note" role="status">{notices > 0 ? `${t.notices}: ${notices}` : t.noNotices}</p>

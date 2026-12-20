@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useParams } from "next/navigation";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { PassCard } from "@/components/PassCard";
 import { PrivacyNote } from "@/components/PrivacyNote";
 import { ShareActions } from "@/components/ShareActions";
@@ -47,7 +48,7 @@ export default function EventPage() {
   return (
     <main className="shell page">
       <p><Link href="/calendar">{ar ? "العودة إلى مركز الفعاليات" : "Back to the events hub"}</Link></p>
-      {!ready && <p className="note">{ar ? "جارٍ فتح الفعالية…" : "Opening the event…"}</p>}
+      {!ready && <PageSkeleton />}
       {ready && !event && <p className="note" role="status">{ar ? "هذه الفعالية غير موجودة في التقويم الحالي." : "This event is not on the current calendar."}</p>}
       {event && (
         <>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { useI18n } from "@/lib/i18n";
 import { useOps } from "@/lib/ops";
 
@@ -23,7 +24,7 @@ export default function VerifyPage() {
         </div>
         <p className="lede">{ar ? "الصفحة تعرض حالة البطاقة فقط، من غير البريد أو بيانات إضافية." : "This page shows the card status only, without the email or extra details."}</p>
       </header>
-      {!ready && <p className="note">{ar ? "جارٍ التحقق…" : "Checking…"}</p>}
+      {!ready && <PageSkeleton />}
       {ready && !card && <p className="note" role="status">{ar ? "لا توجد بطاقة بهذا الرمز في هذا المتصفح." : "No card with this code is saved in this browser."}</p>}
       {ready && card && (
         <article className="pass">

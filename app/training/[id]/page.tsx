@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { PrivacyNote } from "@/components/PrivacyNote";
 import { useAuth } from "@/lib/auth";
 import { useDesk } from "@/lib/desk-store";
@@ -111,7 +112,7 @@ export default function PharmacyProfilePage() {
   return (
     <main className="shell page">
       <p><Link className={styles.source} href="/training#pharmacy-directory">{t.back}</Link></p>
-      {!ready && <p className="note">{t.loading}</p>}
+      {!ready && <PageSkeleton />}
       {ready && !pharmacy && <p className="note" role="status">{t.missing}</p>}
       {pharmacy && (
         <article className={styles.profile}>

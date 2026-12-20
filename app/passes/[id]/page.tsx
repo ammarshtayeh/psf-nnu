@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { PassCard } from "@/components/PassCard";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { useCampus } from "@/lib/campus-store";
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
@@ -31,7 +32,7 @@ export default function PassLookupPage() {
         </div>
         <p className="lede">{ar ? "الصفحة تعرض حالة البطاقة فقط، من غير البريد." : "This page shows the pass status only, without the email."}</p>
       </header>
-      {!ready && <p className="note">{ar ? "جارٍ التحقق…" : "Checking…"}</p>}
+      {!ready && <PageSkeleton />}
       {ready && eventPass && event && (
         <PassCard
           kicker={ar ? "بطاقة فعالية" : "Event pass"}

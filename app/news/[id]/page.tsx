@@ -9,6 +9,7 @@ import { newsImage } from "@/lib/news-media";
 import { say } from "@/lib/ui";
 import { isPublished } from "@/lib/publish";
 import { useSite } from "@/lib/store";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { ShareActions } from "@/components/ShareActions";
 import styles from "../news.module.css";
 
@@ -33,7 +34,7 @@ export default function NewsArticlePage() {
   return (
     <main className={`shell page ${styles.news}`}>
       <p><Link href="/news">{lang === "ar" ? "العودة إلى الأخبار" : "Back to news"}</Link></p>
-      {!ready && <p className="note">{lang === "ar" ? "جارٍ فتح الخبر…" : "Opening the article…"}</p>}
+      {!ready && <PageSkeleton />}
       {ready && !article && (
         <p className="note" role="status">{lang === "ar" ? "هذا الخبر غير موجود في القائمة الحالية." : "This article is not in the current list."}</p>
       )}

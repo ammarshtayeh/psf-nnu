@@ -78,8 +78,8 @@ export function HexField() {
       const driftX = ((scroll * 0.1) % periodX + periodX) % periodX;
       const time = now * 0.00012;
       const dark = document.documentElement.dataset.theme === "dark";
-      const ink = dark ? "215, 239, 230" : "18, 63, 53";
-      const gold = dark ? "212, 188, 134" : "164, 132, 69";
+      const ink = dark ? "186, 220, 242" : "30, 151, 234";
+      const gold = dark ? "168, 214, 122" : "56, 169, 5";
       ctx.clearRect(0, 0, width, height);
 
       for (const cell of cells) {
@@ -89,7 +89,7 @@ export function HexField() {
         const dx = x - mouse.x;
         const dy = y - mouse.y;
         const near = Math.max(0, 1 - Math.hypot(dx, dy) / 240);
-        const alpha = 0.04 + (wave + 1) * 0.028 + near * 0.2;
+        const alpha = 0.018 + (wave + 1) * 0.012 + near * 0.08;
         const radius = 31 + near * 2;
         ctx.beginPath();
         for (let side = 0; side < 6; side += 1) {
@@ -125,7 +125,7 @@ export function HexField() {
         if (dot.y > 1) dot.y -= 1;
         ctx.beginPath();
         ctx.arc(((dot.x * width - driftX) % (width + 20) + width) % width, ((dot.y * height - driftY) % (height + 20) + height) % height, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${gold}, ${dark ? 0.45 : 0.32})`;
+        ctx.fillStyle = `rgba(${gold}, ${dark ? 0.22 : 0.16})`;
         ctx.fill();
       }
     };

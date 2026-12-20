@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { ShareActions } from "@/components/ShareActions";
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
@@ -47,7 +48,7 @@ export default function CalendarPage() {
         </div>
         <p className="lede">{t.lede}</p>
       </header>
-      {!ready && <p className="note">{t.loading}</p>}
+      {!ready && <PageSkeleton />}
       {ready && rows.length === 0 && <p className="note">{t.empty}</p>}
       {ready && rows.map((item) => (
         <article className={styles.row} key={item.id}>

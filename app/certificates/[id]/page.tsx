@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { PageSkeleton } from "@/components/SiteSkeleton";
 import { useCampus } from "@/lib/campus-store";
 import { useI18n } from "@/lib/i18n";
 
@@ -23,7 +24,7 @@ export default function CertificatePage() {
         </div>
         <p className="lede">{ar ? "الصفحة تعرض حالة الشهادة من غير البريد." : "This page shows the certificate status without the email."}</p>
       </header>
-      {!ready && <p className="note">{ar ? "جارٍ التحقق…" : "Checking…"}</p>}
+      {!ready && <PageSkeleton />}
       {ready && !certificate && <p className="note" role="status">{ar ? "لا توجد شهادة بهذا الرمز في هذا المتصفح." : "No certificate with this code is saved in this browser."}</p>}
       {ready && certificate && (
         <article className="cert">

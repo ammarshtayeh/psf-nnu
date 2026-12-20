@@ -13,7 +13,7 @@ export function InstallApp() {
   const [standalone, setStandalone] = useState(false);
 
   useEffect(() => {
-    setStandalone(window.matchMedia("(display-mode: standalone)").matches);
+    setStandalone(window.matchMedia("(display-mode: standalone)").matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone));
     const onPrompt = (event: Event) => {
       event.preventDefault();
       setPrompt(event as PromptEvent);

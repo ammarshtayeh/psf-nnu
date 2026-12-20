@@ -256,21 +256,31 @@ export function Footer() {
             <p>{t.footerPlace}</p>
           </div>
         </div>
-        <nav aria-label={lang === "ar" ? "روابط التذييل" : "Footer links"}>
-          <strong>{lang === "ar" ? "روابط الاتحاد" : "Federation links"}</strong>
-          <Link href="/voice">{t.voice}</Link>
-          <Link href="/faq">{lang === "ar" ? "أسئلة شائعة" : "FAQ"}</Link>
-          <Link href="/calendar">{lang === "ar" ? "مركز الفعاليات" : "Events hub"}</Link>
-          <Link href="/library">{lang === "ar" ? "مركز المعرفة" : "Knowledge hub"}</Link>
-          <Link href="/opportunities">{lang === "ar" ? "لوحة الفرص" : "Opportunities"}</Link>
-          <Link href="/certificates">{lang === "ar" ? "الشهادات" : "Certificates"}</Link>
-          <Link href="/history">{lang === "ar" ? "الخط الزمني" : "Timeline"}</Link>
-          <Link href="/impact">{lang === "ar" ? "أثر الاتحاد" : "Union impact"}</Link>
-          <Link href="/elections">{t.elections}</Link>
-          <Link href="/partners">{t.partners}</Link>
-          <Link href="/gallery">{showcaseCopy[lang].gallery}</Link>
-          <Link href="/verify">{lang === "ar" ? "تحقق من البطاقة" : "Verify a card"}</Link>
-          <Link href="/admin">{t.admin}</Link>
+        <nav className="footer-links" aria-label={lang === "ar" ? "روابط التذييل" : "Footer links"}>
+          <div>
+            <strong>{lang === "ar" ? "الاتحاد" : "Federation"}</strong>
+            <Link href="/about">{copy.about}</Link>
+            <Link href="/history">{lang === "ar" ? "الخط الزمني" : "Timeline"}</Link>
+            <Link href="/impact">{lang === "ar" ? "أثر الاتحاد" : "Union impact"}</Link>
+            <Link href="/elections">{t.elections}</Link>
+            <Link href="/partners">{t.partners}</Link>
+          </div>
+          <div>
+            <strong>{lang === "ar" ? "للطالب" : "For students"}</strong>
+            <Link href="/calendar">{lang === "ar" ? "مركز الفعاليات" : "Events hub"}</Link>
+            <Link href="/library">{lang === "ar" ? "مركز المعرفة" : "Knowledge hub"}</Link>
+            <Link href="/opportunities">{lang === "ar" ? "لوحة الفرص" : "Opportunities"}</Link>
+            <Link href="/certificates">{lang === "ar" ? "الشهادات" : "Certificates"}</Link>
+            <Link href="/voice">{t.voice}</Link>
+            <Link href="/faq">{lang === "ar" ? "أسئلة شائعة" : "FAQ"}</Link>
+          </div>
+          <div>
+            <strong>{lang === "ar" ? "خدمات" : "Services"}</strong>
+            <Link href="/gallery">{showcaseCopy[lang].gallery}</Link>
+            <Link href="/verify">{lang === "ar" ? "تحقق من البطاقة" : "Verify a card"}</Link>
+            <Link href="/contact">{extra["/contact"][lang]}</Link>
+            <Link href="/admin">{t.admin}</Link>
+          </div>
         </nav>
         <div className="footer-contact">
           <Link href="/contact">{extra["/contact"][lang]}</Link>
