@@ -1,0 +1,261 @@
+.block {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.block > h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.block > p {
+  max-inline-size: 68ch;
+  margin: 0;
+}
+
+.block > :global(.openings),
+.block > .filters,
+.resources,
+.maps {
+  inline-size: 100%;
+}
+
+.block h3 {
+  font-size: clamp(1.08rem, 2vw, 1.33rem);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.resources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  column-gap: clamp(1rem, 4vw, 3rem);
+}
+
+.resources article {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .55rem;
+  border-block-start: 1px solid var(--line);
+  padding-block: 1.1rem;
+}
+
+.resources p,
+.mapInfo p,
+.example p {
+  margin: 0;
+}
+
+.example {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  max-inline-size: 100%;
+}
+
+.source {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: .10em;
+  font-weight: 600;
+}
+
+.source:hover {
+  text-decoration-color: currentColor;
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(.85rem, 2vw, 1.25rem);
+  inline-size: 100%;
+}
+
+.profileCard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.profileCard:hover {
+  border-color: #38a905;
+}
+
+.cardMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #e8f4fc;
+}
+
+.cardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardBody {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: 1rem 1.05rem 1.15rem;
+}
+
+.profileCard h3,
+.cardBody p {
+  margin: 0;
+}
+
+.profileCard h3 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.trainingYes,
+.trainingNo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.7rem;
+  padding: .15rem .7rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cardMedia .trainingYes,
+.cardMedia .trainingNo {
+  position: absolute;
+  inset-block-start: .7rem;
+  inset-inline-start: .7rem;
+}
+
+.trainingYes svg,
+.trainingNo svg {
+  width: 15px;
+  height: 15px;
+  margin-inline-end: .35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.profileMedia {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #e8f4fc;
+}
+
+.trainingYes {
+  background: #e7f6d8;
+  color: #217000;
+}
+
+.trainingNo {
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .trainingYes {
+  background: #1d3a31;
+  color: #e7f3ec;
+}
+
+.profile {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-inline-size: 46rem;
+}
+
+.profile h1 {
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  gap: .1rem;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.mapPanel {
+  display: grid;
+  gap: .75rem;
+  inline-size: min(100%, 46rem);
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(.85rem, 2vw, 1.25rem);
+}
+
+.mapCard {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  overflow: hidden;
+  min-inline-size: 0;
+}
+
+.mapInfo {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  padding: .9rem 1rem;
+}
+
+.map {
+  display: block;
+  inline-size: 100%;
+  height: clamp(13rem, 32vw, 15rem);
+  border: 0;
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.mapActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem .85rem;
+  padding: .85rem 1rem;
+}

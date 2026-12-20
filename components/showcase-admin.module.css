@@ -1,0 +1,20 @@
+.stack { display: grid; gap: clamp(24px, 5vw, 48px); }
+.stack h1, .stack h2, .stack h3, .stack p { margin-block: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pair textarea, .pair input, .form input { min-width: 0; width: 100%; }
+.form { gap: 14px; }
+.form .check { display: flex; align-items: center; gap: 8px; }
+.check input { width: auto; margin: 0; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.items { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.item strong { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+.thumbnail { inline-size: 4rem; block-size: 3rem; border-radius: 4px; object-fit: cover; background: var(--sage); }
+.emptyFeedback { display: none; }
+.statField { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.statField input { width: 100%; min-width: 0; }
+.statField h2, .statField p { margin-block: 0; }
+
+@media (max-width: 560px) {
+  .pair { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,13 @@
+---
+description: The pharmacy federation site is an installable PWA
+alwaysApply: true
+---
+
+# PWA
+
+This site stays an installable PWA. Do not remove the manifest, service worker, or generated icons.
+
+- Manifest: `app/manifest.ts` (Arabic name, RTL, theme `#034b39`, ivory `#f6f4ee`).
+- Service worker: `public/sw.js`, registered by `components/RegisterSw.tsx`. Network-first for pages, cache fallback offline. Do not cache `/admin` writes.
+- Icons are resized from `public/logo.png` (the federation logo), not redrawn: `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable.png`, and `apple-touch-icon.png`.
+- If the logo file changes, regenerate those icons from it and keep the same paths.
