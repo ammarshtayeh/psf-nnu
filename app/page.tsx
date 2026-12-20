@@ -136,7 +136,6 @@ export default function HomePage() {
           <p className="campus-kicker">PSF-NNU</p>
           <h1>{text(site.heroTitle, homeDefaults.heroTitle, copy.heroTitle)}</h1>
           <p className="campus-university">{text(site.heroUni, homeDefaults.heroUni, copy.heroUni)}</p>
-          <p className="campus-line">{text(site.heroLine, homeDefaults.heroLine, copy.heroLine)}</p>
           <div className="hero-actions">
             <Link className="gold-btn" href="/membership">{copy.join}</Link>
             <Link className="line-btn" href="/about">{copy.know}</Link>
