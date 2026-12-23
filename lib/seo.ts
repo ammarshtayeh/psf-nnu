@@ -48,6 +48,7 @@ export const pages: Record<string, PageCopy> = {
   "/guide": { title: "دليل السنة الأولى", description: "التسجيل والمكتبة والتدريب والبطاقة في صفحة واحدة." },
   "/alumni": { title: "الخريجون", description: "قصص وفرص بعد التخرج، والمحتوى الحالي تجريبي." },
   "/pharmacy": { title: "الصيدلية", description: "صفحة الصيدلية في موقع الاتحاد." },
+  "/pharmacy/join": { title: "استمارة إضافة صيدلية", description: "طلب إضافة صيدلية يبقى معلقاً حتى موافقة الإدارة." },
   "/admin": { title: "الإدارة", description: "لوحة إدارة الموقع." },
 };
 

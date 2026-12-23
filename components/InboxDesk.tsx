@@ -3,6 +3,7 @@
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
 import { useOps } from "@/lib/ops";
+import { usePharmacyIntake } from "@/lib/pharmacy-intake-store";
 
 type Row = {
   id: string;
@@ -10,7 +11,7 @@ type Row = {
   kind: string;
   title: string;
   status: string;
-  tab: "members" | "trainingApps" | "voice" | "contact";
+  tab: "members" | "trainingApps" | "pharmacyIntake" | "voice" | "contact";
 };
 
 function stamp(id: string, createdAt?: string) {
@@ -24,6 +25,7 @@ export function InboxDesk({ onOpen }: { onOpen: (tab: Row["tab"]) => void }) {
   const ar = lang === "ar";
   const { members } = useOps();
   const { training, voice, contact } = useDesk();
+  const intake = usePharmacyIntake();
   const rows: Row[] = [
     ...members.filter((item) => item.status === "pending").map((item) => ({
       id: item.id,
@@ -49,6 +51,14 @@ export function InboxDesk({ onOpen }: { onOpen: (tab: Row["tab"]) => void }) {
       status: item.status === "new" ? (ar ? "جديدة" : "New") : ar ? "قيد المتابعة" : "In follow-up",
       tab: "voice" as const,
     })),
+    ...intake.rows.filter((item) => item.status === "pending").map((item) => ({
+      id: item.id,
+      when: item.createdAt,
+      kind: ar ? "صيدلية" : "Pharmacy",
+      title: item.nameAr,
+      status: ar ? "بانتظار الاعتماد" : "Waiting for approval",
+      tab: "pharmacyIntake" as const,
+    })),
     ...contact.filter((item) => item.status !== "closed").map((item) => ({
       id: item.id,
       when: item.createdAt,
@@ -62,7 +72,7 @@ export function InboxDesk({ onOpen }: { onOpen: (tab: Row["tab"]) => void }) {
   return (
     <div className="editor">
       <h1 className="display">{ar ? "صندوق الوارد" : "Inbox"}</h1>
-      <p className="muted">{ar ? "الطلبات المفتوحة من الانتساب والتدريب وصوت الطالب والتواصل، مرتبة من الأحدث." : "Open membership, training, student-voice, and contact items, newest first."}</p>
+      <p className="muted">{ar ? "الطلبات المفتوحة من الانتساب والتدريب والصيدليات وصوت الطالب والتواصل، مرتبة من الأحدث." : "Open membership, training, pharmacy, student-voice, and contact items, newest first."}</p>
       {rows.length === 0 && <p className="note">{ar ? "لا توجد طلبات مفتوحة." : "There are no open items."}</p>}
       {rows.map((row) => (
         <article className="editor-card" key={row.id}>

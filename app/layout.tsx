@@ -14,6 +14,7 @@ import { I18nProvider } from "@/lib/i18n";
 import { OpsProvider } from "@/lib/ops";
 import { CampusProvider } from "@/lib/campus-store";
 import { DeskProvider } from "@/lib/desk-store";
+import { PharmacyIntakeProvider } from "@/lib/pharmacy-intake-store";
 import { CvProvider } from "@/lib/cv-store";
 import { AtsProvider } from "@/lib/ats-store";
 import { ShowcaseProvider } from "@/lib/showcase-store";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <OpsProvider>
               <ShowcaseProvider>
               <DeskProvider>
+              <PharmacyIntakeProvider>
               <CvProvider>
               <AtsProvider>
               <CampusProvider>
@@ -100,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </CampusProvider>
               </AtsProvider>
               </CvProvider>
+              </PharmacyIntakeProvider>
               </DeskProvider>
               </ShowcaseProvider>
             </OpsProvider>

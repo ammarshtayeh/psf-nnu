@@ -1,6 +1,7 @@
 export const backupKeys = [
   "psf-site-v2",
   "psf-pharmacy-directory-v1",
+  "psf-pharmacy-intake-v1",
   "psf-showcase-v1",
   "psf-ops-v1",
   "psf-desk-v1",

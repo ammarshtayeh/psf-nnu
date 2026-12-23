@@ -8,6 +8,7 @@ import { InboxDesk } from "@/components/InboxDesk";
 import { Logo } from "@/components/Logo";
 import { CalendarDesk, ContactDesk, LibraryDesk, TrainingDesk, VoiceDesk } from "@/components/DeskAdmin";
 import PharmacyDirectoryEditor from "@/components/PharmacyDirectoryEditor";
+import { PharmacyIntakeDesk } from "@/components/PharmacyIntakeDesk";
 import { ShowcaseEditor } from "@/components/ShowcaseAdmin";
 import styles from "@/components/showcase-admin.module.css";
 import { useAuth } from "@/lib/auth";
@@ -18,7 +19,7 @@ import { showcaseCopy } from "@/lib/showcase-copy";
 import { useSite } from "@/lib/store";
 import { say } from "@/lib/ui";
 
-const tabIds = ["inbox", "home", "showcase", "members", "trainingApps", "voice", "contact", "calendar", "library", "campus", "board", "committees", "news", "jobs", "partners", "conference", "finance", "roles", "backup", "cycle"] as const;
+const tabIds = ["inbox", "home", "showcase", "members", "trainingApps", "pharmacyIntake", "voice", "contact", "calendar", "library", "campus", "board", "committees", "news", "jobs", "partners", "conference", "finance", "roles", "backup", "cycle"] as const;
 
 type Tab = (typeof tabIds)[number];
 
@@ -52,6 +53,7 @@ function AdminDesk({ onSignOut }: { onSignOut: () => void }) {
     showcase: showcaseCopy[lang].adminTab,
     members: t.tabMembers,
     trainingApps: lang === "ar" ? "متابعة الطلبات" : "Application tracking",
+    pharmacyIntake: lang === "ar" ? "طلبات الصيدليات" : "Pharmacy requests",
     voice: lang === "ar" ? "صوت الطالب" : "Student voice",
     contact: lang === "ar" ? "التواصل" : "Contact",
     calendar: lang === "ar" ? "التقويم" : "Calendar",
@@ -92,6 +94,7 @@ function AdminDesk({ onSignOut }: { onSignOut: () => void }) {
         {tab === "showcase" && <ShowcaseEditor />}
         {tab === "members" && <MembersDesk />}
         {tab === "trainingApps" && <TrainingDesk />}
+        {tab === "pharmacyIntake" && <PharmacyIntakeDesk />}
         {tab === "voice" && <VoiceDesk />}
         {tab === "contact" && <ContactDesk />}
         {tab === "calendar" && <CalendarDesk />}

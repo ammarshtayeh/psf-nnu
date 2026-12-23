@@ -37,6 +37,7 @@ const pages: Record<string, { ar: [string, string]; en: [string, string] }> = {
   "/history": { ar: ["الخط الزمني", "محطات اتحاد طلاب الصيدلة بعد الاعتماد."], en: ["Timeline", "Federation milestones after approval."] },
   "/impact": { ar: ["أثر الاتحاد", "أرقام لها مصدر ظاهر من محتوى الموقع وسجلاته."], en: ["Union impact", "Figures with a visible source from site content and records."] },
   "/passes": { ar: ["بطاقة الدخول", "التحقق من بطاقة فعالية أو مؤتمر."], en: ["Entry pass", "Check an event or conference pass."] },
+  "/pharmacy/join": { ar: ["استمارة إضافة صيدلية", "طلب إضافة صيدلية يبقى معلقاً حتى موافقة الإدارة."], en: ["Add a pharmacy", "A pharmacy request stays pending until an administrator approves it."] },
   "/admin": { ar: ["الإدارة", "لوحة إدارة الموقع."], en: ["Admin", "Site administration."] },
   "/guide": { ar: ["دليل السنة الأولى", "التسجيل والمكتبة والتدريب والبطاقة في صفحة واحدة."], en: ["First-year guide", "Registration, the library, training, and the card on one page."] },
   "/alumni": { ar: ["الخريجون", "قصص وفرص بعد التخرج، والمحتوى الحالي تجريبي."], en: ["Alumni", "Stories and paths after graduation. The current content is a sample."] },
@@ -48,7 +49,7 @@ export function PageMeta() {
   const { lang } = useI18n();
 
   useEffect(() => {
-    const key = path === "/news/archive" ? "/news/archive" : path === "/training/jobs" || path === "/training/places" ? path : path.startsWith("/news/") ? "/news" : path.startsWith("/training/") ? "/training" : path.startsWith("/committees/") ? "/activities" : path.startsWith("/verify/") ? "/verify" : path.startsWith("/certificates/") ? "/certificates" : path.startsWith("/calendar/") ? "/calendar" : path.startsWith("/passes/") ? "/passes" : path;
+    const key = path === "/news/archive" || path === "/pharmacy/join" || path === "/training/jobs" || path === "/training/places" ? path : path.startsWith("/news/") ? "/news" : path.startsWith("/training/") ? "/training" : path.startsWith("/committees/") ? "/activities" : path.startsWith("/verify/") ? "/verify" : path.startsWith("/certificates/") ? "/certificates" : path.startsWith("/calendar/") ? "/calendar" : path.startsWith("/passes/") ? "/passes" : path;
     const missing = lang === "ar"
       ? ["الصفحة غير موجودة", "هذا الرابط لا يفتح صفحة في الموقع."] as [string, string]
       : ["Page not found", "This link does not open a page on the site."] as [string, string];
