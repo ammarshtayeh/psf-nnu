@@ -1,10 +1,12 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 import { MemberGate, useAuth } from "@/lib/auth";
-import { cvFileTypes, cvReady, maxCvBytes, type CvMode, type CvRecord } from "@/lib/cv";
+import { cvFileTypes, maxCvBytes, type CvMode, type CvRecord } from "@/lib/cv";
 import { useCv } from "@/lib/cv-store";
 import { useI18n } from "@/lib/i18n";
+import { CvPreview } from "@/components/CvPreview";
 import { PageSkeleton } from "@/components/SiteSkeleton";
 import { PrivacyNote } from "@/components/PrivacyNote";
 import styles from "./cv.module.css";
@@ -108,58 +110,57 @@ function CvDesk() {
     <main className="shell page">
       <header className="index-hero">
         <div>
-          <p className="kicker">{ar ? "السيرة الذاتية" : "CV"}</p>
+          <p className="kicker">{ar ? "التدريب والفرص" : "Training and opportunities"}</p>
           <h1 className="display">{ar ? "ابنِ سيرتك أو أرفق ملفاً" : "Build a CV or attach a file"}</h1>
         </div>
-        <p className="lede">{ar ? "السيرة تُحفظ في هذا المتصفح وتُرفق مع طلبات التدريب والعمل. هذه معاينة إلى أن يُربط الخادم." : "The CV stays in this browser and is attached to training and job applications. This is a preview until a server is connected."}</p>
+        <p className="lede">{ar ? "السيرة جزء من مسار التقديم على التدريب والوظائف. تُحفظ في هذا المتصفح إلى أن يُربط الخادم." : "The CV is part of the training and job application flow. It stays in this browser until a server is connected."}</p>
       </header>
+      <p className={styles.back}>
+        <Link href="/training">{ar ? "التدريب والفرص" : "Training and opportunities"}</Link>
+        {" · "}
+        <Link href="/training/jobs">{ar ? "الوظائف" : "Jobs"}</Link>
+        {" · "}
+        <Link href="/training/places">{ar ? "التدريب" : "Training"}</Link>
+      </p>
       {!ready && <PageSkeleton />}
       {ready && (
-        <>
-          <div className={styles.modes}>
-            <button className={mode === "built" ? "btn" : "btn gold"} type="button" onClick={() => setMode("built")}>{ar ? "إنشاء سيرة في الموقع" : "Build a CV on the site"}</button>
-            <button className={mode === "file" ? "btn" : "btn gold"} type="button" onClick={() => setMode("file")}>{ar ? "إرفاق سيرة جاهزة" : "Attach an existing CV"}</button>
-          </div>
-          <form className="form" onSubmit={submit}>
-            <input required maxLength={80} value={form.fullName} onChange={(e) => update("fullName", e.target.value)} placeholder={ar ? "الاسم الكامل" : "Full name"} />
-            <input maxLength={30} value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder={ar ? "الهاتف" : "Phone"} />
-            <input maxLength={60} value={form.city} onChange={(e) => update("city", e.target.value)} placeholder={ar ? "المدينة" : "City"} />
-            {mode === "built" && (
-              <>
-                <textarea maxLength={600} value={form.summary} onChange={(e) => update("summary", e.target.value)} placeholder={ar ? "نبذة قصيرة" : "Short summary"} />
-                <textarea required maxLength={600} value={form.education} onChange={(e) => update("education", e.target.value)} placeholder={ar ? "التعليم" : "Education"} />
-                <textarea maxLength={800} value={form.experience} onChange={(e) => update("experience", e.target.value)} placeholder={ar ? "الخبرة أو التدريب" : "Experience or training"} />
-                <textarea maxLength={400} value={form.skills} onChange={(e) => update("skills", e.target.value)} placeholder={ar ? "المهارات" : "Skills"} />
-              </>
-            )}
-            {mode === "file" && (
-              <label>
-                {ar ? "ملف السيرة" : "CV file"}
-                <input type="file" accept=".pdf,.doc,.docx,application/pdf" onChange={(e) => onFile(e.target.files?.[0])} />
-                {fileName && <span className="muted">{fileName}</span>}
-              </label>
-            )}
-            <button className="btn" type="submit">{ar ? "حفظ السيرة" : "Save the CV"}</button>
-          </form>
-          {status && <p className="note" role="status">{status}</p>}
-          {cvReady(saved) && (
-            <section className={styles.preview}>
-              <h2>{ar ? "السيرة المحفوظة" : "Saved CV"}</h2>
-              <p>{saved?.fullName} · {saved?.city || (ar ? "بدون مدينة" : "No city")}</p>
-              {saved?.mode === "file" ? (
-                <p><a href={saved.fileData} download={saved.fileName}>{saved.fileName}</a></p>
-              ) : (
+        <div className={styles.layout}>
+          <div>
+            <div className={styles.modes}>
+              <button className={mode === "built" ? "btn" : "btn gold"} type="button" onClick={() => setMode("built")}>{ar ? "إنشاء سيرة في الموقع" : "Build a CV on the site"}</button>
+              <button className={mode === "file" ? "btn" : "btn gold"} type="button" onClick={() => setMode("file")}>{ar ? "إرفاق سيرة جاهزة" : "Attach an existing CV"}</button>
+            </div>
+            <form className="form" onSubmit={submit}>
+              <input required maxLength={80} value={form.fullName} onChange={(e) => update("fullName", e.target.value)} placeholder={ar ? "الاسم الكامل" : "Full name"} />
+              <input maxLength={30} value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder={ar ? "الهاتف" : "Phone"} />
+              <input maxLength={60} value={form.city} onChange={(e) => update("city", e.target.value)} placeholder={ar ? "المدينة" : "City"} />
+              {mode === "built" && (
                 <>
-                  {saved?.summary && <p>{saved.summary}</p>}
-                  <p>{saved?.education}</p>
-                  {saved?.experience && <p>{saved.experience}</p>}
-                  {saved?.skills && <p className="muted">{saved.skills}</p>}
+                  <textarea maxLength={600} value={form.summary} onChange={(e) => update("summary", e.target.value)} placeholder={ar ? "نبذة قصيرة" : "Short summary"} />
+                  <textarea required maxLength={600} value={form.education} onChange={(e) => update("education", e.target.value)} placeholder={ar ? "التعليم" : "Education"} />
+                  <textarea maxLength={800} value={form.experience} onChange={(e) => update("experience", e.target.value)} placeholder={ar ? "الخبرة أو التدريب" : "Experience or training"} />
+                  <textarea maxLength={400} value={form.skills} onChange={(e) => update("skills", e.target.value)} placeholder={ar ? "المهارات، مفصولة بفاصلة" : "Skills, separated by commas"} />
                 </>
               )}
-            </section>
-          )}
-          <PrivacyNote />
-        </>
+              {mode === "file" && (
+                <label>
+                  {ar ? "ملف السيرة" : "CV file"}
+                  <input type="file" accept=".pdf,.doc,.docx,application/pdf" onChange={(e) => onFile(e.target.files?.[0])} />
+                  {fileName && <span className="muted">{fileName}</span>}
+                </label>
+              )}
+              <button className="btn" type="submit">{ar ? "حفظ السيرة" : "Save the CV"}</button>
+            </form>
+            {status && <p className="note" role="status">{status}</p>}
+            <PrivacyNote />
+          </div>
+          <aside className={styles.side}>
+            <CvPreview
+              lang={lang}
+              data={{ mode, ...form, fileName }}
+            />
+          </aside>
+        </div>
       )}
     </main>
   );

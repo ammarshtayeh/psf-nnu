@@ -1,0 +1,43 @@
+.wrap {
+  display: grid;
+  gap: 10px;
+  inline-size: 100%;
+}
+
+.label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  max-inline-size: 18rem;
+}
+
+.label select {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  padding-inline: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: #1e97ea;
+  border-color: #1e97ea;
+  color: #fff;
+}

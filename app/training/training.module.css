@@ -1,3 +1,31 @@
+.hub {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.hubCard {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.hubCard h2,
+.hubCard p {
+  margin: 0;
+}
+
+.hubCard span {
+  font-weight: 700;
+  color: #1e97ea;
+}
+
 .block {
   display: grid;
   justify-items: start;

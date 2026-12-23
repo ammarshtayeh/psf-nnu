@@ -46,7 +46,7 @@ export function TodayPanel() {
             <small>{ar ? "طلب التدريب" : "Training request"}</small>
             <strong>{app ? (pharmacy?.name[lang] ?? app.pharmacyId) : ar ? "لا يوجد طلب" : "No request yet"}</strong>
             <span>{app ? train[app.status] : ar ? "قدّم من دليل الصيدليات" : "Apply from the pharmacy directory"}</span>
-            <Link href="/training">{ar ? "دليل الصيدليات" : "Pharmacy directory"}</Link>
+            <Link href="/training/places">{ar ? "دليل الصيدليات" : "Pharmacy directory"}</Link>
           </article>
           <article>
             <small>{ar ? "البطاقة" : "Card"}</small>

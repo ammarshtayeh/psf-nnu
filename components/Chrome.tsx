@@ -18,9 +18,8 @@ import { showcaseCopy } from "@/lib/showcase-copy";
 const menus = [
   { href: "/about", key: "about", items: ["/about", "/structure", "/history", "/impact"] },
   { href: "/activities", key: "activities", items: ["/activities", "/calendar", "/library", "/portals"] },
-  { href: "/conference", key: "conference", items: ["/conference", "/certificates"] },
-  { href: "/membership", key: "membership", items: ["/membership", "/forms", "/faq"] },
-  { href: "/training", key: "training", items: ["/training", "/exchange", "/cv"] },
+  { href: "/membership", key: "membership", items: ["/membership", "/forms", "/faq", "/discounts"] },
+  { href: "/training", key: "training", items: ["/training", "/exchange", "/training/jobs", "/training/places"] },
   { href: "/news", key: "news", items: ["/news"] },
   { href: "/gallery", key: "gallery", items: ["/gallery"] },
   { href: "/partners", key: "partners", items: ["/partners", "/contact"] },
@@ -32,13 +31,15 @@ const extra = {
   "/calendar": { ar: "التقويم", en: "Calendar" },
   "/library": { ar: "مكتبة المواد", en: "Materials library" },
   "/forms": { ar: "النماذج", en: "Forms" },
-  "/exchange": { ar: "التبادل", en: "Exchange" },
+  "/exchange": { ar: "التبادل الطلابي", en: "Student exchange" },
+  "/training/jobs": { ar: "الوظائف", en: "Jobs" },
+  "/training/places": { ar: "التدريب", en: "Training" },
+  "/discounts": { ar: "الخصومات", en: "Discounts" },
   "/contact": { ar: "تواصل", en: "Contact" },
   "/faq": { ar: "أسئلة شائعة", en: "FAQ" },
   "/history": { ar: "الخط الزمني", en: "Timeline" },
   "/impact": { ar: "أثر الاتحاد", en: "Union impact" },
   "/certificates": { ar: "الشهادات", en: "Certificates" },
-  "/cv": { ar: "السيرة الذاتية", en: "CV" },
 } as const;
 
 export function Header() {
@@ -75,7 +76,7 @@ export function Header() {
 
   const navLabel = lang === "ar" ? "التنقّل الرئيسي" : "Main navigation";
   const memberLinks = ready && session?.role === "member"
-    ? [{ href: "/account", label: `${lang === "ar" ? "لوحة العضو" : "Member desk"}${notices ? ` (${notices})` : ""}` }, { href: "/discounts", label: labels.discounts }, { href: "/stores", label: labels.stores }]
+    ? [{ href: "/account", label: `${lang === "ar" ? "لوحة العضو" : "Member desk"}${notices ? ` (${notices})` : ""}` }, { href: "/stores", label: labels.stores }]
     : [];
   const labelFor = (href: string, fallback: string) => extra[href as keyof typeof extra]?.[lang] ?? fallback;
   const needle = query.trim().toLocaleLowerCase(lang);
@@ -89,7 +90,10 @@ export function Header() {
     { href: "/voice", label: lang === "ar" ? "صوت الطالب" : "Student voice" },
     { href: "/verify", label: lang === "ar" ? "تحقق من البطاقة" : "Verify a card" },
     { href: "/certificates", label: lang === "ar" ? "تحقق من الشهادة" : "Verify a certificate" },
-    { href: "/cv", label: lang === "ar" ? "السيرة الذاتية" : "CV" },
+    { href: "/training/jobs", label: lang === "ar" ? "الوظائف" : "Jobs" },
+    { href: "/training/places", label: lang === "ar" ? "التدريب" : "Training" },
+    { href: "/exchange", label: lang === "ar" ? "التبادل الطلابي" : "Student exchange" },
+    { href: "/discounts", label: lang === "ar" ? "الخصومات" : "Discounts" },
     { href: "/history", label: lang === "ar" ? "الخط الزمني" : "Timeline" },
     { href: "/impact", label: lang === "ar" ? "أثر الاتحاد" : "Union impact" },
     { href: "/guide", label: lang === "ar" ? "دليل السنة الأولى" : "First-year guide" },
@@ -233,7 +237,7 @@ export function Header() {
             ["/calendar", lang === "ar" ? "الفعاليات" : "Events"],
             ["/library", lang === "ar" ? "المكتبة" : "Library"],
             ["/training", lang === "ar" ? "التدريب والفرص" : "Training and opportunities"],
-            ["/cv", lang === "ar" ? "السيرة الذاتية" : "CV"],
+            ["/discounts", lang === "ar" ? "الخصومات" : "Discounts"],
             ["/membership", copy.membership],
             ["/guide", lang === "ar" ? "دليل السنة الأولى" : "First-year guide"],
           ].map(([href, label]) => (
@@ -253,11 +257,12 @@ export function Header() {
                 ["/history", extra["/history"][lang]],
                 ["/impact", extra["/impact"][lang]],
                 ["/activities", copy.activities],
-                ["/conference", copy.conference],
                 ["/forms", extra["/forms"][lang]],
                 ["/faq", extra["/faq"][lang]],
                 ["/exchange", extra["/exchange"][lang]],
-                ["/cv", extra["/cv"][lang]],
+                ["/training/jobs", extra["/training/jobs"][lang]],
+                ["/training/places", extra["/training/places"][lang]],
+                ["/discounts", extra["/discounts"][lang]],
                 ["/certificates", extra["/certificates"][lang]],
                 ["/news/archive", lang === "ar" ? "أرشيف الأخبار" : "News archive"],
                 ["/alumni", lang === "ar" ? "الخريجون" : "Alumni"],
@@ -290,43 +295,18 @@ export function Footer() {
         <div className="footer-brand">
           <Logo />
           <div>
-            <small>PSF-NNU</small>
             <strong>{copy.brand}</strong>
-            <p>{t.footerTitle}</p>
             <p>{t.footerPlace}</p>
           </div>
         </div>
         <nav className="footer-links" aria-label={lang === "ar" ? "روابط التذييل" : "Footer links"}>
-          <div>
-            <strong>{lang === "ar" ? "الاتحاد" : "Federation"}</strong>
-            <Link href="/about">{copy.about}</Link>
-            <Link href="/history">{lang === "ar" ? "الخط الزمني" : "Timeline"}</Link>
-            <Link href="/impact">{lang === "ar" ? "أثر الاتحاد" : "Union impact"}</Link>
-            <Link href="/elections">{t.elections}</Link>
-            <Link href="/partners">{t.partners}</Link>
-          </div>
-          <div>
-            <strong>{lang === "ar" ? "للطالب" : "For students"}</strong>
-            <Link href="/guide">{lang === "ar" ? "دليل السنة الأولى" : "First-year guide"}</Link>
-            <Link href="/calendar">{lang === "ar" ? "مركز الفعاليات" : "Events hub"}</Link>
-            <Link href="/library">{lang === "ar" ? "مركز المعرفة" : "Knowledge hub"}</Link>
-            <Link href="/alumni">{lang === "ar" ? "الخريجون" : "Alumni"}</Link>
-            <Link href="/training">{lang === "ar" ? "التدريب والفرص" : "Training and opportunities"}</Link>
-            <Link href="/cv">{lang === "ar" ? "السيرة الذاتية" : "CV"}</Link>
-            <Link href="/certificates">{lang === "ar" ? "الشهادات" : "Certificates"}</Link>
-            <Link href="/voice">{t.voice}</Link>
-            <Link href="/faq">{lang === "ar" ? "أسئلة شائعة" : "FAQ"}</Link>
-          </div>
-          <div>
-            <strong>{lang === "ar" ? "خدمات" : "Services"}</strong>
-            <Link href="/gallery">{showcaseCopy[lang].gallery}</Link>
-            <Link href="/verify">{lang === "ar" ? "تحقق من البطاقة" : "Verify a card"}</Link>
-            <Link href="/contact">{extra["/contact"][lang]}</Link>
-            <Link href="/admin">{t.admin}</Link>
-          </div>
+          <Link href="/about">{copy.about}</Link>
+          <Link href="/training">{lang === "ar" ? "التدريب والفرص" : "Training and opportunities"}</Link>
+          <Link href="/discounts">{lang === "ar" ? "الخصومات" : "Discounts"}</Link>
+          <Link href="/contact">{extra["/contact"][lang]}</Link>
+          <Link href="/admin">{t.admin}</Link>
         </nav>
         <div className="footer-contact">
-          <Link href="/contact">{extra["/contact"][lang]}</Link>
           <a href="mailto:pharmacy@najah.edu" dir="ltr">pharmacy@najah.edu</a>
           <InstallApp />
         </div>

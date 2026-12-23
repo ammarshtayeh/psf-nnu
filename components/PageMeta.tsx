@@ -14,7 +14,9 @@ const pages: Record<string, { ar: [string, string]; en: [string, string] }> = {
   "/conference": { ar: ["المؤتمر السنوي", "معلومات المؤتمر السنوي لاتحاد طلاب الصيدلة."], en: ["Annual conference", "Information about the federation annual conference."] },
   "/membership": { ar: ["العضوية", "طلب الانتساب وبطاقة العضوية."], en: ["Membership", "Membership application and the membership card."] },
   "/forms": { ar: ["النماذج", "نماذج الاتحاد المتاحة للطلبة."], en: ["Forms", "Federation forms available to students."] },
-  "/training": { ar: ["التدريب والفرص", "فرص التدريب ودليل الصيدليات."], en: ["Training and opportunities", "Training openings and the pharmacy directory."] },
+  "/training": { ar: ["التدريب والفرص", "التبادل الطلابي والوظائف والتدريب."], en: ["Training and opportunities", "Student exchange, jobs, and training."] },
+  "/training/jobs": { ar: ["الوظائف", "إعلانات الوظائف مع تصفية حسب المدينة."], en: ["Jobs", "Job listings with a city filter."] },
+  "/training/places": { ar: ["التدريب", "أماكن التدريب ودليل الصيدليات مع تصفية حسب المدينة."], en: ["Training", "Training places and the pharmacy directory with a city filter."] },
   "/exchange": { ar: ["التبادل الطلابي", "معلومات التبادل الطلابي."], en: ["Student exchange", "Student exchange information."] },
   "/news": { ar: ["الأخبار", "أخبار اتحاد طلاب الصيدلة."], en: ["News", "News from the Pharmacy Students’ Federation."] },
   "/gallery": { ar: ["معرض الصور", "صور من أنشطة الاتحاد."], en: ["Gallery", "Photos from federation activities."] },
@@ -24,7 +26,7 @@ const pages: Record<string, { ar: [string, string]; en: [string, string] }> = {
   "/elections": { ar: ["الانتخابات", "معلومات الانتخابات الورقية للاتحاد."], en: ["Elections", "Information about the federation paper elections."] },
   "/login": { ar: ["دخول", "دخول المنتسب أو الإدارة."], en: ["Sign in", "Member or admin sign-in."] },
   "/account": { ar: ["لوحة العضو", "بطاقة العضو وطلباته وإشعاراته."], en: ["Member desk", "The member card, requests, and notices."] },
-  "/discounts": { ar: ["الخصومات", "خصومات المنتسبين التجريبية."], en: ["Discounts", "Sample member discounts."] },
+  "/discounts": { ar: ["الخصومات", "أمثلة خصومات ظاهرة للجميع."], en: ["Discounts", "Sample discounts visible to everyone."] },
   "/stores": { ar: ["المحلات", "المحلات المعروضة للمنتسبين."], en: ["Stores", "Stores shown to members."] },
   "/portals": { ar: ["البوابات", "دليل صفحات الموقع."], en: ["Portals", "An index of site pages."] },
   "/faq": { ar: ["أسئلة شائعة", "إجابات عن الانتساب والبطاقة والتدريب وصوت الطالب والانتخابات الورقية."], en: ["FAQ", "Answers about membership, the card, training, student voice, and paper elections."] },
@@ -46,7 +48,7 @@ export function PageMeta() {
   const { lang } = useI18n();
 
   useEffect(() => {
-    const key = path === "/news/archive" ? "/news/archive" : path.startsWith("/news/") ? "/news" : path.startsWith("/training/") ? "/training" : path.startsWith("/committees/") ? "/activities" : path.startsWith("/verify/") ? "/verify" : path.startsWith("/certificates/") ? "/certificates" : path.startsWith("/calendar/") ? "/calendar" : path.startsWith("/passes/") ? "/passes" : path;
+    const key = path === "/news/archive" ? "/news/archive" : path === "/training/jobs" || path === "/training/places" ? path : path.startsWith("/news/") ? "/news" : path.startsWith("/training/") ? "/training" : path.startsWith("/committees/") ? "/activities" : path.startsWith("/verify/") ? "/verify" : path.startsWith("/certificates/") ? "/certificates" : path.startsWith("/calendar/") ? "/calendar" : path.startsWith("/passes/") ? "/passes" : path;
     const missing = lang === "ar"
       ? ["الصفحة غير موجودة", "هذا الرابط لا يفتح صفحة في الموقع."] as [string, string]
       : ["Page not found", "This link does not open a page on the site."] as [string, string];

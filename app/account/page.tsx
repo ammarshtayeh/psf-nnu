@@ -10,6 +10,7 @@ import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
 import { useOps } from "@/lib/ops";
 import { usePharmacyDirectory } from "@/lib/use-pharmacy-directory";
+import { useSite } from "@/lib/store";
 import { MemberQr } from "@/components/MemberQr";
 import { PageSkeleton } from "@/components/SiteSkeleton";
 import { StatusTrack } from "@/components/StatusTrack";
@@ -95,6 +96,7 @@ function AccountDesk() {
   const { applications } = useAts();
   const { cvFor } = useCv();
   const { rows } = usePharmacyDirectory();
+  const { site } = useSite();
   const campus = useCampus();
   const email = session?.email ?? "";
   const passes = campus.passes.filter((item) => item.email === email);
@@ -192,7 +194,7 @@ function AccountDesk() {
             {jobApps.map((item) => (
               <article key={item.id}>
                 <p>
-                  <Link href={`/training?open=${item.targetId}`}>{item.targetTitle}</Link>
+                  <Link href={`${/تدريب|train/i.test(site.jobs.find((job) => job.id === item.targetId)?.kind ?? "") ? "/training/places" : "/training/jobs"}?open=${item.targetId}`}>{item.targetTitle}</Link>
                   {" · "}
                   <span className={styles.status}>
                     {item.status === "accepted"

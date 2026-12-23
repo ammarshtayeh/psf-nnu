@@ -117,7 +117,7 @@ export default function PharmacyProfilePage() {
 
   return (
     <main className="shell page">
-      <p><Link className={styles.source} href="/training#pharmacy-directory">{t.back}</Link></p>
+      <p><Link className={styles.source} href="/training/places#pharmacy-directory">{t.back}</Link></p>
       {!ready && <PageSkeleton />}
       {ready && !pharmacy && <p className="note" role="status">{t.missing}</p>}
       {pharmacy && (

@@ -1,4 +1,5 @@
 import type { Lang } from "./i18n";
+import { inferCity } from "./palestine-cities";
 
 export type Localized = Record<Lang, string>;
 export type Pharmacy = {
@@ -6,6 +7,7 @@ export type Pharmacy = {
   name: Localized;
   address: Localized;
   about: Localized;
+  city: Localized;
   acceptsTraining: boolean;
   image: string;
   lat: number;
@@ -18,13 +20,13 @@ export const pharmacyPlaceholder = "/pharmacy-card.svg";
 export const registry = "https://ppa.ps/PPAMS/Reports/PharmacyListReportPublic.php";
 
 export const pharmacies: Pharmacy[] = [
-  { id: "sabri", acceptsTraining: true, image: pharmacyPlaceholder, name: { ar: "صيدلية صبري", en: "Sabri Pharmacy" }, address: { ar: "شارع الأمير محمد، نابلس", en: "Prince Mohammad Street, Nablus" }, about: { ar: "صيدلية مجتمعية في شارع الأمير محمد بنابلس، مقابل منتزه جمال عبد الناصر حسب العنوان المنشور.", en: "A community pharmacy on Prince Mohammad Street in Nablus, across from Jamal Abdel Nasser Park according to its published address." }, lat: 32.22459, lon: 35.25395, source: "https://ps.geoview.info/sydlyt_sbry,4319784900n" },
-  { id: "faiha", acceptsTraining: true, image: pharmacyPlaceholder, name: { ar: "صيدلية الفيحاء", en: "Al-Faiha Pharmacy" }, address: { ar: "شارع عمر بن الخطاب، نابلس", en: "Omar Ibn Al-Khattab Street, Nablus" }, about: { ar: "صيدلية مجتمعية قرب جامعة النجاح الوطنية، على شارع عمر بن الخطاب.", en: "A community pharmacy near An-Najah National University, on Omar Ibn Al-Khattab Street." }, lat: 32.22078, lon: 35.24550, source: "https://ps.geoview.info/sydlyt_alfyha,4708713490n" },
-  { id: "osama", acceptsTraining: false, image: pharmacyPlaceholder, name: { ar: "صيدلية أسامة", en: "Osama Pharmacy" }, address: { ar: "أرض الغزالية، نابلس", en: "Al-Ghazaliyeh, Nablus" }, about: { ar: "صيدلية مجتمعية في منطقة أرض الغزالية بنابلس.", en: "A community pharmacy in the Al-Ghazaliyeh area of Nablus." }, lat: 32.22220, lon: 35.26164, source: "https://mapcarta.com/28491456" },
-  { id: "walid", acceptsTraining: true, image: pharmacyPlaceholder, name: { ar: "صيدلية الوليد", en: "Al-Walid Pharmacy" }, address: { ar: "نابلس", en: "Nablus" }, about: { ar: "صيدلية مجتمعية داخل نابلس. العنوان التفصيلي يُراجع من سجل النقابة قبل الزيارة.", en: "A community pharmacy in Nablus. Check the syndicate register for the detailed address before visiting." }, lat: 32.22159, lon: 35.25935, source: "https://ps.geoview.info/sydlyt,6012423385n" },
-  { id: "sharafa", acceptsTraining: false, image: pharmacyPlaceholder, name: { ar: "صيدلية الشرفة", en: "Al-Sharafa Pharmacy" }, address: { ar: "البيرة، محافظة رام الله والبيرة", en: "Al-Bireh, Ramallah and Al-Bireh Governorate" }, about: { ar: "صيدلية في البيرة، وشارع سطح مرحبا مذكور في دليل العناوين المنشور.", en: "A pharmacy in Al-Bireh. Sath Marhaba Street is listed in the published address directory." }, lat: 31.89823, lon: 35.21078, source: "https://mapcarta.com/ar/N432284618" },
-  { id: "deir-ballut", acceptsTraining: true, image: pharmacyPlaceholder, name: { ar: "صيدلية دير بلوط", en: "Deir Ballut Pharmacy" }, address: { ar: "دير بلوط، سلفيت", en: "Deir Ballut, Salfit" }, about: { ar: "صيدلية في بلدة دير بلوط بمحافظة سلفيت.", en: "A pharmacy in the town of Deir Ballut, Salfit Governorate." }, lat: 32.06579, lon: 35.02551, source: "https://mapcarta.com/N432360810" },
-  { id: "ur", acceptsTraining: false, image: pharmacyPlaceholder, name: { ar: "يورفارمسي (صيدليتك)", en: "UR Pharmacy" }, address: { ar: "شارع رام الله–القدس، كفر عقب", en: "Ramallah–Jerusalem Road, Kafr Aqab" }, about: { ar: "صيدلية على شارع رام الله–القدس في كفر عقب. التقديم للتدريب أو العمل يتم عبر نماذج موقعها، لا من هذه الصفحة.", en: "A pharmacy on the Ramallah–Jerusalem Road in Kafr Aqab. Training or job applications go through its own website forms, not this page." }, lat: 31.8782281, lon: 35.2191352, source: "https://urpharmacy.ps/contact-us/" },
+  { id: "sabri", acceptsTraining: true, image: pharmacyPlaceholder, city: { ar: "نابلس", en: "Nablus" }, name: { ar: "صيدلية صبري", en: "Sabri Pharmacy" }, address: { ar: "شارع الأمير محمد، نابلس", en: "Prince Mohammad Street, Nablus" }, about: { ar: "صيدلية مجتمعية في شارع الأمير محمد بنابلس، مقابل منتزه جمال عبد الناصر حسب العنوان المنشور.", en: "A community pharmacy on Prince Mohammad Street in Nablus, across from Jamal Abdel Nasser Park according to its published address." }, lat: 32.22459, lon: 35.25395, source: "https://ps.geoview.info/sydlyt_sbry,4319784900n" },
+  { id: "faiha", acceptsTraining: true, image: pharmacyPlaceholder, city: { ar: "نابلس", en: "Nablus" }, name: { ar: "صيدلية الفيحاء", en: "Al-Faiha Pharmacy" }, address: { ar: "شارع عمر بن الخطاب، نابلس", en: "Omar Ibn Al-Khattab Street, Nablus" }, about: { ar: "صيدلية مجتمعية قرب جامعة النجاح الوطنية، على شارع عمر بن الخطاب.", en: "A community pharmacy near An-Najah National University, on Omar Ibn Al-Khattab Street." }, lat: 32.22078, lon: 35.24550, source: "https://ps.geoview.info/sydlyt_alfyha,4708713490n" },
+  { id: "osama", acceptsTraining: false, image: pharmacyPlaceholder, city: { ar: "نابلس", en: "Nablus" }, name: { ar: "صيدلية أسامة", en: "Osama Pharmacy" }, address: { ar: "أرض الغزالية، نابلس", en: "Al-Ghazaliyeh, Nablus" }, about: { ar: "صيدلية مجتمعية في منطقة أرض الغزالية بنابلس.", en: "A community pharmacy in the Al-Ghazaliyeh area of Nablus." }, lat: 32.22220, lon: 35.26164, source: "https://mapcarta.com/28491456" },
+  { id: "walid", acceptsTraining: true, image: pharmacyPlaceholder, city: { ar: "نابلس", en: "Nablus" }, name: { ar: "صيدلية الوليد", en: "Al-Walid Pharmacy" }, address: { ar: "نابلس", en: "Nablus" }, about: { ar: "صيدلية مجتمعية داخل نابلس. العنوان التفصيلي يُراجع من سجل النقابة قبل الزيارة.", en: "A community pharmacy in Nablus. Check the syndicate register for the detailed address before visiting." }, lat: 32.22159, lon: 35.25935, source: "https://ps.geoview.info/sydlyt,6012423385n" },
+  { id: "sharafa", acceptsTraining: false, image: pharmacyPlaceholder, city: { ar: "البيرة", en: "Al-Bireh" }, name: { ar: "صيدلية الشرفة", en: "Al-Sharafa Pharmacy" }, address: { ar: "البيرة، محافظة رام الله والبيرة", en: "Al-Bireh, Ramallah and Al-Bireh Governorate" }, about: { ar: "صيدلية في البيرة، وشارع سطح مرحبا مذكور في دليل العناوين المنشور.", en: "A pharmacy in Al-Bireh. Sath Marhaba Street is listed in the published address directory." }, lat: 31.89823, lon: 35.21078, source: "https://mapcarta.com/ar/N432284618" },
+  { id: "deir-ballut", acceptsTraining: true, image: pharmacyPlaceholder, city: { ar: "دير بلوط", en: "Deir Ballut" }, name: { ar: "صيدلية دير بلوط", en: "Deir Ballut Pharmacy" }, address: { ar: "دير بلوط، سلفيت", en: "Deir Ballut, Salfit" }, about: { ar: "صيدلية في بلدة دير بلوط بمحافظة سلفيت.", en: "A pharmacy in the town of Deir Ballut, Salfit Governorate." }, lat: 32.06579, lon: 35.02551, source: "https://mapcarta.com/N432360810" },
+  { id: "ur", acceptsTraining: false, image: pharmacyPlaceholder, city: { ar: "كفر عقب", en: "Kafr Aqab" }, name: { ar: "يورفارمسي (صيدليتك)", en: "UR Pharmacy" }, address: { ar: "شارع رام الله–القدس، كفر عقب", en: "Ramallah–Jerusalem Road, Kafr Aqab" }, about: { ar: "صيدلية على شارع رام الله–القدس في كفر عقب. التقديم للتدريب أو العمل يتم عبر نماذج موقعها، لا من هذه الصفحة.", en: "A pharmacy on the Ramallah–Jerusalem Road in Kafr Aqab. Training or job applications go through its own website forms, not this page." }, lat: 31.8782281, lon: 35.2191352, source: "https://urpharmacy.ps/contact-us/" },
 ];
 
 export const opportunities = [
@@ -91,6 +93,11 @@ export function normalizePharmacy(value: unknown): Pharmacy | null {
   const address = textPair(p.address, true);
   const about = textPair(p.about, false);
   const seed = pharmacies.find((item) => item.id === p.id);
+  const storedCity = textPair(p.city, false);
+  const guessed = inferCity(`${address?.ar ?? ""} ${address?.en ?? ""}`);
+  const city = storedCity?.ar && storedCity.en
+    ? storedCity
+    : seed?.city ?? (guessed ? { ar: guessed.ar, en: guessed.en } : { ar: "", en: "" });
   if (typeof p.id !== "string" || !pharmacyId.test(p.id) || !name || !address || !about) return null;
   if (typeof p.lat !== "number" || !Number.isFinite(p.lat) || Math.abs(p.lat) > 90) return null;
   if (typeof p.lon !== "number" || !Number.isFinite(p.lon) || Math.abs(p.lon) > 180) return null;
@@ -100,6 +107,7 @@ export function normalizePharmacy(value: unknown): Pharmacy | null {
     name,
     address,
     about: about.ar || about.en ? about : seed?.about ?? about,
+    city,
     acceptsTraining: typeof p.acceptsTraining === "boolean" ? p.acceptsTraining : seed?.acceptsTraining ?? false,
     image: safeImage(p.image) || seed?.image || pharmacyPlaceholder,
     lat: p.lat,

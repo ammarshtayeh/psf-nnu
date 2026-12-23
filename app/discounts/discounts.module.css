@@ -1,0 +1,31 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.4rem;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.card small {
+  color: #1e97ea;
+  font-weight: 700;
+}
+
+.card h2,
+.card p {
+  margin: 0;
+}
+
+.offer {
+  font-size: 1.15rem;
+  font-weight: 700;
+}

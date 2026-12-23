@@ -19,11 +19,12 @@ export default function ExchangePage() {
     <main className="shell page">
       <header className="index-hero">
         <div>
-          <p className="kicker">{t.exchangeKicker} · {t.demoItem}</p>
-          <h1 className="display">{t.exchangeTitle}</h1>
+          <p className="kicker">{t.trainingKicker} · {t.demoItem}</p>
+          <h1 className="display">{t.exchangeKicker}</h1>
         </div>
         <p className="lede">{t.exchangeLede}</p>
       </header>
+      <p><Link href="/training">{lang === "ar" ? "التدريب والفرص" : "Training and opportunities"}</Link></p>
       <ol className="steps">
         {steps.map(([title, text], index) => (
           <li key={title}>

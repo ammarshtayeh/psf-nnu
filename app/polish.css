@@ -293,27 +293,29 @@ body { background: var(--paper); }
 
 .footer {
   background: #0f5f96;
-  padding-block: 48px 84px;
+  padding-block: 18px 28px;
 }
 .footer-grid {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr) minmax(0, 0.8fr);
-  align-items: start;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+  align-items: center;
+  gap: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
-  padding-top: 28px;
+  padding-top: 16px;
 }
 .footer-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
 }
-.footer-links div { display: grid; gap: 8px; align-content: start; }
-.footer-links strong { margin-bottom: 4px; }
 .footer-brand img {
+  width: 42px;
+  height: 42px;
   background: #fff;
-  border-radius: 16px;
-  padding: 6px;
+  border-radius: 12px;
+  padding: 4px;
 }
+.footer-brand p { margin: 0; font-size: 0.86rem; }
 
 .admin-side { background: #146ca8; }
 .admin-side button.on { background: #fff; color: #146ca8; }

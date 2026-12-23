@@ -221,7 +221,7 @@
 }
 .confx section[id] { scroll-margin-block-start: 180px; }
 
-.footer { padding-block: 42px 72px; }
+.footer { padding-block: 18px 28px; }
 .footer-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, .8fr) minmax(0, 1fr); align-items: start; }
 .footer-brand { align-items: start; }
 .footer-brand img { flex: none; }

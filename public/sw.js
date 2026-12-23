@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "psf-nnu-";
-const CACHE = `${CACHE_PREFIX}v7`;
+const CACHE = `${CACHE_PREFIX}v8`;
 const PRECACHE = ["/", "/logo-clear.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

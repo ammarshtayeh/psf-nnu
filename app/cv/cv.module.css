@@ -5,14 +5,28 @@
   margin-bottom: 16px;
 }
 
-.preview {
-  margin-top: 18px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--white);
+.back {
+  margin-block: 0 1.2rem;
 }
 
-.preview h2 {
-  margin-top: 0;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
 }

@@ -859,7 +859,7 @@ html[dir="ltr"] .home .campus-shade {
 .home .stats-metric { padding: 8px 18px; }
 .home .stats strong { font-size: clamp(42px, 5vw, 68px); font-weight: 600; letter-spacing: -0.03em; }
 
-.footer { padding: 48px 0 96px; background: #146ca8; }
+.footer { padding: 18px 0 28px; background: #146ca8; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr auto; align-items: end; gap: 24px; border-top: 1px solid rgba(201,164,92,.45); padding-top: 28px; }
 .footer-brand { display: flex; align-items: center; gap: 16px; }
 .footer-brand img { width: 74px; height: 74px; object-fit: contain; }

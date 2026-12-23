@@ -16,7 +16,7 @@ const copy = {
     view: "عرض الصفحة",
     add: "إضافة صيدلية", edit: "تعديل", remove: "حذف", cancel: "إلغاء", save: "حفظ",
     editing: "تعديل بيانات الصيدلية", nameAr: "الاسم بالعربية", nameEn: "الاسم بالإنجليزية",
-    addressAr: "العنوان بالعربية", addressEn: "العنوان بالإنجليزية", lat: "خط العرض",
+    addressAr: "العنوان بالعربية", addressEn: "العنوان بالإنجليزية", cityAr: "المدينة بالعربية", cityEn: "المدينة بالإنجليزية", lat: "خط العرض",
     lon: "خط الطول", source: "رابط مصدر الموقع (HTTPS)", image: "رابط صورة الصيدلية", empty: "لا توجد صيدليات في الدليل.",
     loading: "جارٍ تحميل الدليل…", error: "لم يُحفظ التغيير. تحقّق من البيانات وإتاحة التخزين في المتصفح.",
     saved: "تم حفظ الصيدلية.", removed: "تم حذف الصيدلية.", confirm: "هل تريد حذف هذه الصيدلية من الدليل؟",
@@ -30,7 +30,7 @@ const copy = {
     view: "View page",
     add: "Add pharmacy", edit: "Edit", remove: "Delete", cancel: "Cancel", save: "Save",
     editing: "Edit pharmacy details", nameAr: "Arabic name", nameEn: "English name",
-    addressAr: "Arabic address", addressEn: "English address", lat: "Latitude",
+    addressAr: "Arabic address", addressEn: "English address", cityAr: "Arabic city", cityEn: "English city", lat: "Latitude",
     lon: "Longitude", source: "Location source URL (HTTPS)", image: "Pharmacy image URL", empty: "The directory is empty.",
     loading: "Loading directory…", error: "The change was not saved. Check the fields and browser storage.",
     saved: "Pharmacy saved.", removed: "Pharmacy deleted.", confirm: "Delete this pharmacy from the directory?",
@@ -59,6 +59,7 @@ export default function PharmacyDirectoryEditor() {
       name: { ar: field("nameAr"), en: field("nameEn") },
       address: { ar: field("addressAr"), en: field("addressEn") },
       about: { ar: field("aboutAr"), en: field("aboutEn") },
+      city: { ar: field("cityAr"), en: field("cityEn") },
       acceptsTraining: data.get("acceptsTraining") === "on",
       image: field("image") || original?.image || pharmacyPlaceholder,
       lat: field("lat") ? Number(field("lat")) : NaN,
@@ -91,6 +92,10 @@ export default function PharmacyDirectoryEditor() {
           <div className={styles.pair}>
             <label>{t.addressAr}<input name="addressAr" lang="ar" dir="rtl" defaultValue={original?.address.ar} maxLength={240} required /></label>
             <label>{t.addressEn}<input name="addressEn" lang="en" dir="ltr" defaultValue={original?.address.en} maxLength={240} required /></label>
+          </div>
+          <div className={styles.pair}>
+            <label>{t.cityAr}<input name="cityAr" lang="ar" dir="rtl" defaultValue={original?.city.ar} maxLength={80} required /></label>
+            <label>{t.cityEn}<input name="cityEn" lang="en" dir="ltr" defaultValue={original?.city.en} maxLength={80} required /></label>
           </div>
           <div className={styles.pair}>
             <label>{t.aboutAr}<textarea name="aboutAr" lang="ar" dir="rtl" defaultValue={original?.about.ar} maxLength={600} required /></label>
