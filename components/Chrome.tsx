@@ -20,7 +20,7 @@ const menus = [
   { href: "/activities", key: "activities", items: ["/activities", "/calendar", "/library", "/portals"] },
   { href: "/conference", key: "conference", items: ["/conference", "/certificates"] },
   { href: "/membership", key: "membership", items: ["/membership", "/forms", "/faq"] },
-  { href: "/training", key: "training", items: ["/training", "/opportunities", "/exchange"] },
+  { href: "/training", key: "training", items: ["/training", "/exchange", "/cv"] },
   { href: "/news", key: "news", items: ["/news"] },
   { href: "/gallery", key: "gallery", items: ["/gallery"] },
   { href: "/partners", key: "partners", items: ["/partners", "/contact"] },
@@ -38,7 +38,7 @@ const extra = {
   "/history": { ar: "الخط الزمني", en: "Timeline" },
   "/impact": { ar: "أثر الاتحاد", en: "Union impact" },
   "/certificates": { ar: "الشهادات", en: "Certificates" },
-  "/opportunities": { ar: "لوحة الفرص", en: "Opportunities" },
+  "/cv": { ar: "السيرة الذاتية", en: "CV" },
 } as const;
 
 export function Header() {
@@ -51,6 +51,7 @@ export function Header() {
   const directory = usePharmacyDirectory();
   const copy = { ...showcase[lang], gallery: showcaseCopy[lang].gallery };
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
   const [noticeTick, setNoticeTick] = useState(0);
@@ -59,6 +60,7 @@ export function Header() {
 
   useEffect(() => {
     setOpen(false);
+    setMoreOpen(false);
     setSearch(false);
     setNotesOpen(false);
   }, [path]);
@@ -87,9 +89,12 @@ export function Header() {
     { href: "/voice", label: lang === "ar" ? "صوت الطالب" : "Student voice" },
     { href: "/verify", label: lang === "ar" ? "تحقق من البطاقة" : "Verify a card" },
     { href: "/certificates", label: lang === "ar" ? "تحقق من الشهادة" : "Verify a certificate" },
-    { href: "/opportunities", label: lang === "ar" ? "لوحة الفرص" : "Opportunities" },
+    { href: "/cv", label: lang === "ar" ? "السيرة الذاتية" : "CV" },
     { href: "/history", label: lang === "ar" ? "الخط الزمني" : "Timeline" },
     { href: "/impact", label: lang === "ar" ? "أثر الاتحاد" : "Union impact" },
+    { href: "/guide", label: lang === "ar" ? "دليل السنة الأولى" : "First-year guide" },
+    { href: "/alumni", label: lang === "ar" ? "الخريجون" : "Alumni" },
+    { href: "/news/archive", label: lang === "ar" ? "أرشيف الأخبار" : "News archive" },
     ...memberLinks,
   ].filter(({ label }) => match(label));
   const groups = [
@@ -222,18 +227,52 @@ export function Header() {
           </div>
         )}
         <nav id="compact-navigation" aria-label={navLabel} className={`shell mobile-nav ${open ? "open" : ""}`}>
-          <Link className="mobile-home" href="/" aria-current={path === "/" ? "page" : undefined} onClick={() => setOpen(false)}>{copy.home}</Link>
-          {menus.map((item) => (
-            <div className="mobile-nav-group" key={item.href}>
-              <Link href={item.href} aria-current={path === item.href ? "page" : undefined} onClick={() => setOpen(false)}>{copy[item.key]}</Link>
-              {item.items.slice(1).map((href) => (
-                <Link key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>{labelFor(href, copy[item.key])}</Link>
-              ))}
-            </div>
+          {[
+            ["/", copy.home],
+            ["/news", copy.news],
+            ["/calendar", lang === "ar" ? "الفعاليات" : "Events"],
+            ["/library", lang === "ar" ? "المكتبة" : "Library"],
+            ["/training", lang === "ar" ? "التدريب والفرص" : "Training and opportunities"],
+            ["/cv", lang === "ar" ? "السيرة الذاتية" : "CV"],
+            ["/membership", copy.membership],
+            ["/guide", lang === "ar" ? "دليل السنة الأولى" : "First-year guide"],
+          ].map(([href, label]) => (
+            <Link key={href} className={href === "/" ? "mobile-home" : undefined} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           {memberLinks.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
+          <button className="mobile-more" type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+            {lang === "ar" ? "المزيد" : "More"}
+          </button>
+          {moreOpen && (
+            <div className="mobile-more-list">
+              {[
+                ["/about", copy.about],
+                ["/structure", extra["/structure"][lang]],
+                ["/history", extra["/history"][lang]],
+                ["/impact", extra["/impact"][lang]],
+                ["/activities", copy.activities],
+                ["/conference", copy.conference],
+                ["/forms", extra["/forms"][lang]],
+                ["/faq", extra["/faq"][lang]],
+                ["/exchange", extra["/exchange"][lang]],
+                ["/cv", extra["/cv"][lang]],
+                ["/certificates", extra["/certificates"][lang]],
+                ["/news/archive", lang === "ar" ? "أرشيف الأخبار" : "News archive"],
+                ["/alumni", lang === "ar" ? "الخريجون" : "Alumni"],
+                ["/gallery", copy.gallery],
+                ["/partners", copy.partners],
+                ["/elections", lang === "ar" ? "الانتخابات" : "Elections"],
+                ["/voice", lang === "ar" ? "صوت الطالب" : "Student voice"],
+                ["/verify", lang === "ar" ? "تحقق من البطاقة" : "Verify a card"],
+                ["/contact", extra["/contact"][lang]],
+                ["/portals", lang === "ar" ? "البوابات" : "Portals"],
+              ].map(([href, label]) => (
+                <Link key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
+              ))}
+            </div>
+          )}
         </nav>
       </div>
     </header>
@@ -268,9 +307,12 @@ export function Footer() {
           </div>
           <div>
             <strong>{lang === "ar" ? "للطالب" : "For students"}</strong>
+            <Link href="/guide">{lang === "ar" ? "دليل السنة الأولى" : "First-year guide"}</Link>
             <Link href="/calendar">{lang === "ar" ? "مركز الفعاليات" : "Events hub"}</Link>
             <Link href="/library">{lang === "ar" ? "مركز المعرفة" : "Knowledge hub"}</Link>
-            <Link href="/opportunities">{lang === "ar" ? "لوحة الفرص" : "Opportunities"}</Link>
+            <Link href="/alumni">{lang === "ar" ? "الخريجون" : "Alumni"}</Link>
+            <Link href="/training">{lang === "ar" ? "التدريب والفرص" : "Training and opportunities"}</Link>
+            <Link href="/cv">{lang === "ar" ? "السيرة الذاتية" : "CV"}</Link>
             <Link href="/certificates">{lang === "ar" ? "الشهادات" : "Certificates"}</Link>
             <Link href="/voice">{t.voice}</Link>
             <Link href="/faq">{lang === "ar" ? "أسئلة شائعة" : "FAQ"}</Link>

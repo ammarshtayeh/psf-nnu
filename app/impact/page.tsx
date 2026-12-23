@@ -40,17 +40,8 @@ export default function ImpactPage() {
           <p className="kicker">{ar ? "الأثر" : "Impact"}</p>
           <h1 className="display">{ar ? "لوحة أثر الاتحاد" : "Union impact dashboard"}</h1>
         </div>
-        <p className="lede">{ar ? "كل رقم هنا له مصدر ظاهر. الأرقام المنشورة في الرئيسية يكتبها المسؤول، وهذه اللوحة تعدّ المحتوى والسجلات الحالية." : "Every figure here has a visible source. The homepage figures are typed by the administrator; this dashboard counts current content and records."}</p>
+        <p className="lede">{ar ? "كل رقم هنا له مصدر ظاهر من محتوى الموقع أو من سجلات هذا المتصفح." : "Every figure here has a visible source from site content or from records in this browser."}</p>
       </header>
-
-      <section className="section">
-        <h2>{ar ? "أرقام تنشرها الإدارة" : "Figures published by the administration"}</h2>
-        <div className="impact-grid">
-          <article><small>{ar ? "المنتسبون" : "Members"}</small><strong dir="ltr">{site.membersStat}</strong><span>{ar ? "رقم منشور من لوحة الإدارة" : "Published from the admin desk"}</span></article>
-          <article><small>{ar ? "الأنشطة" : "Activities"}</small><strong dir="ltr">{site.activitiesStat}</strong><span>{ar ? "رقم منشور من لوحة الإدارة" : "Published from the admin desk"}</span></article>
-          <article><small>{ar ? "الشركاء" : "Partners"}</small><strong dir="ltr">{site.partnersStat}</strong><span>{ar ? "رقم منشور من لوحة الإدارة" : "Published from the admin desk"}</span></article>
-        </div>
-      </section>
 
       <section className="section">
         <h2>{ar ? "ما يمكن عدّه من محتوى الموقع" : "What can be counted from site content"}</h2>

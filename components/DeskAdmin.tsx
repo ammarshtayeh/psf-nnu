@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useAts } from "@/lib/ats-store";
+import { useCv } from "@/lib/cv-store";
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
 import { usePharmacyDirectory } from "@/lib/use-pharmacy-directory";
@@ -17,6 +19,12 @@ const copy = {
     pending: "قيد المراجعة",
     accepted: "مقبول",
     declined: "غير مقبول",
+    follow: "بدء المتابعة",
+    jobs: "طلبات الفرص",
+    emptyJobs: "لا توجد طلبات فرص.",
+    cvBuilt: "سيرة منشأة في الموقع",
+    cvFile: "ملف سيرة مرفق",
+    noCv: "لا توجد سيرة محفوظة لهذا البريد.",
     voice: "صوت الطالب",
     voiceHint: "الرسائل محفوظة في هذا المتصفح. اكتب رداً وحدّد حالة المتابعة.",
     emptyVoice: "لا توجد رسائل.",
@@ -64,6 +72,12 @@ const copy = {
     pending: "Under review",
     accepted: "Accepted",
     declined: "Not accepted",
+    follow: "Start review",
+    jobs: "Opportunity applications",
+    emptyJobs: "There are no opportunity applications.",
+    cvBuilt: "CV built on the site",
+    cvFile: "Attached CV file",
+    noCv: "No saved CV for this email.",
     voice: "Student voice",
     voiceHint: "Notes are saved in this browser. Write a reply and set the follow-up status.",
     emptyVoice: "There are no notes.",
@@ -108,20 +122,26 @@ export function TrainingDesk() {
   const { lang } = useI18n();
   const t = copy[lang];
   const { training, setTrainingStatus } = useDesk();
+  const { applications, setStatus } = useAts();
+  const { cvFor } = useCv();
   const { rows } = usePharmacyDirectory();
-  const labels = { pending: t.pending, accepted: t.accepted, declined: t.declined };
+  const labels = { pending: t.pending, review: t.review, accepted: t.accepted, declined: t.declined };
+  const jobApps = applications.filter((item) => item.kind === "job");
+  const empty = training.length === 0 && jobApps.length === 0;
   return (
     <div className="editor">
-      <h1 className="display">{t.training}</h1>
+      <h1 className="display">{lang === "ar" ? "متابعة الطلبات" : "Application tracking"}</h1>
       <p className="muted">{t.trainingHint}</p>
-      {training.length === 0 && <p className="note">{t.emptyTraining}</p>}
+      {empty && <p className="note">{lang === "ar" ? "لا توجد طلبات." : "There are no applications."}</p>}
       {training.map((item) => {
         const pharmacy = rows.find((row) => row.id === item.pharmacyId);
+        const cv = cvFor(item.email);
         return (
           <article key={item.id} className="editor-card">
             <strong>{item.name}</strong>
-            <p className="muted">{item.email} · {pharmacy?.name[lang] ?? item.pharmacyId}</p>
+            <p className="muted">{lang === "ar" ? "صيدلية" : "Pharmacy"} · {item.email} · {pharmacy?.name[lang] ?? item.pharmacyId}</p>
             {item.note && <p>{item.note}</p>}
+            <CvLine cv={cv} labels={t} />
             <p>{labels[item.status]}</p>
             {item.status === "pending" && (
               <p className={styles.actions}>
@@ -132,6 +152,39 @@ export function TrainingDesk() {
           </article>
         );
       })}
+      {jobApps.map((item) => {
+        const cv = cvFor(item.email);
+        return (
+          <article key={item.id} className="editor-card">
+            <strong>{item.name}</strong>
+            <p className="muted">{lang === "ar" ? "فرصة" : "Opening"} · {item.email} · {item.targetTitle}</p>
+            {item.note && <p>{item.note}</p>}
+            <CvLine cv={cv} labels={t} />
+            <p>{labels[item.status]}</p>
+            {item.status !== "accepted" && item.status !== "declined" && (
+              <p className={styles.actions}>
+                {item.status === "pending" && <button className="btn gold" type="button" onClick={() => setStatus(item.id, "review")}>{t.follow}</button>}
+                <button className="btn" type="button" onClick={() => setStatus(item.id, "accepted")}>{t.accept}</button>
+                <button className="btn gold" type="button" onClick={() => setStatus(item.id, "declined")}>{t.decline}</button>
+              </p>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+function CvLine({ cv, labels }: { cv: ReturnType<ReturnType<typeof useCv>["cvFor"]>; labels: { cvBuilt: string; cvFile: string; noCv: string } }) {
+  if (!cv) return <p className="muted">{labels.noCv}</p>;
+  if (cv.mode === "file") {
+    return <p><a href={cv.fileData} download={cv.fileName}>{labels.cvFile}: {cv.fileName}</a></p>;
+  }
+  return (
+    <div>
+      <p className="muted">{labels.cvBuilt}: {cv.fullName}</p>
+      {cv.education && <p>{cv.education}</p>}
+      {cv.experience && <p>{cv.experience}</p>}
     </div>
   );
 }

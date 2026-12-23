@@ -4,6 +4,8 @@ export const backupKeys = [
   "psf-showcase-v1",
   "psf-ops-v1",
   "psf-desk-v1",
+  "psf-cv-v1",
+  "psf-ats-v1",
   "psf-campus-v1",
   "psf-desk-seen-v1",
   "psf-member-email",

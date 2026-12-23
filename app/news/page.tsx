@@ -21,6 +21,7 @@ export default function NewsPage() {
           <p className="kicker">{t.newsKicker}</p>
           <h1 className="display">{t.newsTitle}</h1>
         </div>
+        <p><Link href="/news/archive">{lang === "ar" ? "أرشيف الأخبار حسب الشهر" : "News archive by month"}</Link></p>
       </header>
       {articles.some(isDemoNews) && <p className="note">{t.newsDemo}</p>}
       <div className="edition">

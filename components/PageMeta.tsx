@@ -14,7 +14,7 @@ const pages: Record<string, { ar: [string, string]; en: [string, string] }> = {
   "/conference": { ar: ["المؤتمر السنوي", "معلومات المؤتمر السنوي لاتحاد طلاب الصيدلة."], en: ["Annual conference", "Information about the federation annual conference."] },
   "/membership": { ar: ["العضوية", "طلب الانتساب وبطاقة العضوية."], en: ["Membership", "Membership application and the membership card."] },
   "/forms": { ar: ["النماذج", "نماذج الاتحاد المتاحة للطلبة."], en: ["Forms", "Federation forms available to students."] },
-  "/training": { ar: ["التدريب والعمل", "فرص التدريب ودليل الصيدليات."], en: ["Training and work", "Training openings and the pharmacy directory."] },
+  "/training": { ar: ["التدريب والفرص", "فرص التدريب ودليل الصيدليات."], en: ["Training and opportunities", "Training openings and the pharmacy directory."] },
   "/exchange": { ar: ["التبادل الطلابي", "معلومات التبادل الطلابي."], en: ["Student exchange", "Student exchange information."] },
   "/news": { ar: ["الأخبار", "أخبار اتحاد طلاب الصيدلة."], en: ["News", "News from the Pharmacy Students’ Federation."] },
   "/gallery": { ar: ["معرض الصور", "صور من أنشطة الاتحاد."], en: ["Gallery", "Photos from federation activities."] },
@@ -31,10 +31,14 @@ const pages: Record<string, { ar: [string, string]; en: [string, string] }> = {
   "/verify": { ar: ["تحقق من البطاقة", "التحقق من حالة بطاقة العضوية."], en: ["Verify a card", "Check a membership card status."] },
   "/certificates": { ar: ["الشهادات", "التحقق من شهادة حضور صادرة عن الاتحاد."], en: ["Certificates", "Verify an attendance certificate issued by the federation."] },
   "/opportunities": { ar: ["لوحة الفرص", "تدريب وعمل وتبادل وتطوع لطلبة الصيدلة."], en: ["Opportunities", "Training, work, exchange, and volunteering for pharmacy students."] },
+  "/cv": { ar: ["السيرة الذاتية", "إنشاء سيرة أو إرفاق ملف للتقديم على الفرص."], en: ["CV", "Build a CV or attach a file to apply for openings."] },
   "/history": { ar: ["الخط الزمني", "محطات اتحاد طلاب الصيدلة بعد الاعتماد."], en: ["Timeline", "Federation milestones after approval."] },
   "/impact": { ar: ["أثر الاتحاد", "أرقام لها مصدر ظاهر من محتوى الموقع وسجلاته."], en: ["Union impact", "Figures with a visible source from site content and records."] },
   "/passes": { ar: ["بطاقة الدخول", "التحقق من بطاقة فعالية أو مؤتمر."], en: ["Entry pass", "Check an event or conference pass."] },
   "/admin": { ar: ["الإدارة", "لوحة إدارة الموقع."], en: ["Admin", "Site administration."] },
+  "/guide": { ar: ["دليل السنة الأولى", "التسجيل والمكتبة والتدريب والبطاقة في صفحة واحدة."], en: ["First-year guide", "Registration, the library, training, and the card on one page."] },
+  "/alumni": { ar: ["الخريجون", "قصص وفرص بعد التخرج، والمحتوى الحالي تجريبي."], en: ["Alumni", "Stories and paths after graduation. The current content is a sample."] },
+  "/news/archive": { ar: ["أرشيف الأخبار", "أخبار الاتحاد مرتبة حسب الشهر."], en: ["News archive", "Federation news grouped by month."] },
 };
 
 export function PageMeta() {
@@ -42,7 +46,7 @@ export function PageMeta() {
   const { lang } = useI18n();
 
   useEffect(() => {
-    const key = path.startsWith("/news/") ? "/news" : path.startsWith("/training/") ? "/training" : path.startsWith("/committees/") ? "/activities" : path.startsWith("/verify/") ? "/verify" : path.startsWith("/certificates/") ? "/certificates" : path.startsWith("/calendar/") ? "/calendar" : path.startsWith("/passes/") ? "/passes" : path;
+    const key = path === "/news/archive" ? "/news/archive" : path.startsWith("/news/") ? "/news" : path.startsWith("/training/") ? "/training" : path.startsWith("/committees/") ? "/activities" : path.startsWith("/verify/") ? "/verify" : path.startsWith("/certificates/") ? "/certificates" : path.startsWith("/calendar/") ? "/calendar" : path.startsWith("/passes/") ? "/passes" : path;
     const missing = lang === "ar"
       ? ["الصفحة غير موجودة", "هذا الرابط لا يفتح صفحة في الموقع."] as [string, string]
       : ["Page not found", "This link does not open a page on the site."] as [string, string];

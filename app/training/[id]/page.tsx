@@ -7,6 +7,8 @@ import { useParams } from "next/navigation";
 import { PageSkeleton } from "@/components/SiteSkeleton";
 import { PrivacyNote } from "@/components/PrivacyNote";
 import { useAuth } from "@/lib/auth";
+import { cvReady } from "@/lib/cv";
+import { useCv } from "@/lib/cv-store";
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
 import { mapDestination } from "@/lib/pharmacy-directory";
@@ -37,6 +39,7 @@ const copy = {
     note: "ملاحظة قصيرة",
     send: "إرسال طلب التدريب",
     login: "سجّل الدخول كمنتسب لتقديم طلب تدريب.",
+    needCv: "أنشئ سيرتك أو أرفق ملفاً قبل تقديم طلب التدريب.",
     closed: "هذه الصيدلية لا تستقبل طلبات تدريب حالياً.",
     saved: "تم حفظ الطلب. تقدر تتابع حالته من لوحة العضو.",
     duplicate: "عندك طلب قائم على هذه الصيدلية.",
@@ -66,6 +69,7 @@ const copy = {
     note: "Short note",
     send: "Send the training request",
     login: "Sign in as a member to send a training request.",
+    needCv: "Build a CV or attach a file before sending a training request.",
     closed: "This pharmacy is not accepting training requests right now.",
     saved: "The request was saved. You can follow its status from the member desk.",
     duplicate: "You already have an open request for this pharmacy.",
@@ -83,7 +87,9 @@ export default function PharmacyProfilePage() {
   const t = copy[lang];
   const { rows, ready } = usePharmacyDirectory();
   const { session } = useAuth();
+  const { cvFor } = useCv();
   const { training, applyTraining } = useDesk();
+  const cv = session ? cvFor(session.email) : undefined;
   const pharmacy = rows.find((item) => item.id === id);
   const [mapOpen, setMapOpen] = useState(false);
   const [device, setDevice] = useState<"apple" | "android" | "browser">("browser");
@@ -92,7 +98,7 @@ export default function PharmacyProfilePage() {
 
   function submitApply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!session || !pharmacy) return;
+    if (!session || !pharmacy || !cvReady(cv)) return;
     const data = new FormData(event.currentTarget);
     const result = applyTraining({
       pharmacyId: pharmacy.id,
@@ -148,10 +154,11 @@ export default function PharmacyProfilePage() {
             <p className="muted">{t.applyNote}</p>
             {!pharmacy.acceptsTraining && <p className="note">{t.closed}</p>}
             {pharmacy.acceptsTraining && !session && <p><Link href="/login">{t.login}</Link></p>}
+            {pharmacy.acceptsTraining && session?.role === "member" && !cvReady(cv) && <p><Link href="/cv">{t.needCv}</Link></p>}
             {pharmacy.acceptsTraining && session?.role === "member" && mine && (
               <p className="note">{mine.status === "accepted" ? t.accepted : t.pending}</p>
             )}
-            {pharmacy.acceptsTraining && session?.role === "member" && !mine && (
+            {pharmacy.acceptsTraining && session?.role === "member" && cvReady(cv) && !mine && (
               <form className="form" onSubmit={submitApply}>
                 <input name="name" required maxLength={80} placeholder={t.name} />
                 <textarea name="note" maxLength={400} placeholder={t.note} />

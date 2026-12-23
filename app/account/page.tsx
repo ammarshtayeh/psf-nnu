@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { MemberGate, useAuth } from "@/lib/auth";
 import { markDeskSeen, unreadCount } from "@/lib/desk-notify";
+import { useAts } from "@/lib/ats-store";
+import { cvReady } from "@/lib/cv";
+import { useCv } from "@/lib/cv-store";
 import { useDesk } from "@/lib/desk-store";
 import { useI18n } from "@/lib/i18n";
 import { useOps } from "@/lib/ops";
@@ -89,6 +92,8 @@ function AccountDesk() {
   const { session } = useAuth();
   const { members } = useOps();
   const { training, voice, events, ready } = useDesk();
+  const { applications } = useAts();
+  const { cvFor } = useCv();
   const { rows } = usePharmacyDirectory();
   const campus = useCampus();
   const email = session?.email ?? "";
@@ -98,6 +103,8 @@ function AccountDesk() {
   const [achieveNote, setAchieveNote] = useState("");
   const card = members.find((item) => item.email === email) ?? null;
   const apps = training.filter((item) => item.email === email);
+  const jobApps = applications.filter((item) => item.email === email && item.kind === "job");
+  const cv = cvFor(email);
   const notes = voice.filter((item) => item.email === email);
   const trainLabel = { pending: t.pendingTrain, accepted: t.accepted, declined: t.declined };
   const voiceLabel = { new: t.voiceNew, review: t.voiceReview, closed: t.voiceClosed };
@@ -158,8 +165,14 @@ function AccountDesk() {
           </div>
 
           <section className={styles.card}>
-            <h2>{t.training}</h2>
-            {apps.length === 0 && <p className="muted">{t.noTraining}</p>}
+            <h2>{lang === "ar" ? "طلباتي" : "My applications"}</h2>
+            <p className="muted">
+              {cvReady(cv)
+                ? (lang === "ar" ? `السيرة جاهزة: ${cv?.mode === "file" ? cv.fileName : cv?.fullName}` : `CV ready: ${cv?.mode === "file" ? cv.fileName : cv?.fullName}`)
+                : (lang === "ar" ? "لا توجد سيرة محفوظة بعد." : "No CV is saved yet.")}
+            </p>
+            <p><Link href="/cv">{lang === "ar" ? "فتح السيرة الذاتية" : "Open the CV"}</Link></p>
+            {apps.length === 0 && jobApps.length === 0 && <p className="muted">{lang === "ar" ? "لا توجد طلبات بعد." : "There are no applications yet."}</p>}
             {apps.map((item) => {
               const pharmacy = rows.find((row) => row.id === item.pharmacyId);
               return (
@@ -176,6 +189,23 @@ function AccountDesk() {
                 </article>
               );
             })}
+            {jobApps.map((item) => (
+              <article key={item.id}>
+                <p>
+                  <Link href={`/training?open=${item.targetId}`}>{item.targetTitle}</Link>
+                  {" · "}
+                  <span className={styles.status}>
+                    {item.status === "accepted"
+                      ? (lang === "ar" ? "مقبول" : "Accepted")
+                      : item.status === "declined"
+                        ? (lang === "ar" ? "غير مقبول" : "Declined")
+                        : item.status === "review"
+                          ? (lang === "ar" ? "قيد المتابعة" : "Under review")
+                          : (lang === "ar" ? "قيد المراجعة" : "Pending")}
+                  </span>
+                </p>
+              </article>
+            ))}
             <p><Link href="/training">{t.openTraining}</Link></p>
           </section>
 

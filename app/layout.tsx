@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { pageMeta, shareImage, siteUrl } from "@/lib/seo";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { AppChrome, AppLaunch } from "@/components/AppChrome";
 import { Chat } from "@/components/Chat";
@@ -13,6 +14,8 @@ import { I18nProvider } from "@/lib/i18n";
 import { OpsProvider } from "@/lib/ops";
 import { CampusProvider } from "@/lib/campus-store";
 import { DeskProvider } from "@/lib/desk-store";
+import { CvProvider } from "@/lib/cv-store";
+import { AtsProvider } from "@/lib/ats-store";
 import { ShowcaseProvider } from "@/lib/showcase-store";
 import { MandateProvider } from "@/lib/store";
 import "./globals.css";
@@ -32,8 +35,16 @@ const latin = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "PSF-NNU | اتحاد طلاب الصيدلة",
-  description: "الموقع الرسمي لاتحاد طلاب الصيدلة في جامعة النجاح الوطنية.",
+  metadataBase: new URL(siteUrl),
+  ...pageMeta("/"),
+  title: {
+    default: "PSF-NNU | اتحاد طلاب الصيدلة",
+    template: "%s",
+  },
+  openGraph: {
+    ...pageMeta("/").openGraph,
+    images: [shareImage],
+  },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png", sizes: "32x32" },
@@ -73,6 +84,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <OpsProvider>
               <ShowcaseProvider>
               <DeskProvider>
+              <CvProvider>
+              <AtsProvider>
               <CampusProvider>
                 <SiteGate>
                   <PageMeta />
@@ -85,6 +98,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <RegisterSw />
                 </SiteGate>
               </CampusProvider>
+              </AtsProvider>
+              </CvProvider>
               </DeskProvider>
               </ShowcaseProvider>
             </OpsProvider>

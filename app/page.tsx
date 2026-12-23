@@ -6,7 +6,8 @@ import { type ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { Qr } from "@/components/Qr";
 import { TodayPanel } from "@/components/TodayPanel";
-import { ShowcaseStats, ShowcaseTestimonials } from "@/components/ShowcaseHome";
+import { WeekStrip } from "@/components/WeekStrip";
+import { ShowcaseTestimonials } from "@/components/ShowcaseHome";
 import styles from "@/components/showcase.module.css";
 import { showcase, useI18n, useUi } from "@/lib/i18n";
 import { scrubText } from "@/lib/scrub";
@@ -112,7 +113,7 @@ function Reveal({ children, className, delay = 0, "aria-label": label }: { child
 export default function HomePage() {
   const { lang } = useI18n();
   const t = useUi();
-  const { site, ready } = useSite();
+  const { site } = useSite();
   const copy = showcase[lang];
   const campusImage = site.heroImage || "/hero-gate.png";
   const quickLinks = lang === "ar" ? "دليل الاتحاد" : "Explore the federation";
@@ -146,21 +147,15 @@ export default function HomePage() {
         </svg>
       </section>
 
-      <ShowcaseStats
-        members={site.membersStat}
-        events={site.activitiesStat}
-        intro={text(site.serveLine, homeDefaults.serveLine, copy.serve)}
-        siteReady={ready}
-      />
+      <WeekStrip />
 
       <TodayPanel />
 
       <Reveal className="rail" aria-label={quickLinks} delay={0.05}>
         <h2 className="frame rail-heading">{quickLinks}</h2>
         <div className="frame rail-row">
-          {shortcuts.map(([href, key, icon], index) => (
+          {shortcuts.map(([href, key, icon]) => (
             <Link className="rail-link" href={href} key={href}>
-              <em>{String(index + 1).padStart(2, "0")}</em>
               <span className="shortcut-icon"><Icon name={icon} /></span>
               <span>{copy[key]}</span>
             </Link>

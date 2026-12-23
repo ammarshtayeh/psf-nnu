@@ -8,7 +8,7 @@ import { InboxDesk } from "@/components/InboxDesk";
 import { Logo } from "@/components/Logo";
 import { CalendarDesk, ContactDesk, LibraryDesk, TrainingDesk, VoiceDesk } from "@/components/DeskAdmin";
 import PharmacyDirectoryEditor from "@/components/PharmacyDirectoryEditor";
-import { ShowcaseEditor, ShowcaseStatsEditor } from "@/components/ShowcaseAdmin";
+import { ShowcaseEditor } from "@/components/ShowcaseAdmin";
 import styles from "@/components/showcase-admin.module.css";
 import { useAuth } from "@/lib/auth";
 import type { Committee } from "@/lib/types";
@@ -51,7 +51,7 @@ function AdminDesk({ onSignOut }: { onSignOut: () => void }) {
     home: t.tabHome,
     showcase: showcaseCopy[lang].adminTab,
     members: t.tabMembers,
-    trainingApps: lang === "ar" ? "طلبات التدريب" : "Training requests",
+    trainingApps: lang === "ar" ? "متابعة الطلبات" : "Application tracking",
     voice: lang === "ar" ? "صوت الطالب" : "Student voice",
     contact: lang === "ar" ? "التواصل" : "Contact",
     calendar: lang === "ar" ? "التقويم" : "Calendar",
@@ -87,7 +87,6 @@ function AdminDesk({ onSignOut }: { onSignOut: () => void }) {
         {tab === "home" && (
           <div className={styles.stack}>
             <HomeEditor />
-            <ShowcaseStatsEditor />
           </div>
         )}
         {tab === "showcase" && <ShowcaseEditor />}
@@ -165,10 +164,6 @@ function HomeEditor() {
       <label>
         {t.fieldConfLine}
         <input value={site.confLine} onChange={(e) => setField({ confLine: e.target.value })} />
-      </label>
-      <label>
-        {t.fieldServe}
-        <input value={site.serveLine} onChange={(e) => setField({ serveLine: e.target.value })} />
       </label>
       <label>
         {t.fieldYear}
